@@ -460,28 +460,38 @@
     }
 
     @media print {
-      @page {
-        size: 215mm 330mm portrait;
-        margin: 43mm 20mm 18mm 23mm;
-      }
-      html, body { background: #ffffff !important; color: #000000 !important; width: 100%; height: auto; }
-      header.app-header, .conn-bar, .alert-banner, .nav-tabs, .form-card, .modal-backdrop, .no-print { display: none !important; }
-      body.print-monitoring #tab-penomoran, body.print-monitoring #tab-generator { display: none !important; }
-      body.print-monitoring #tab-monitoring { display: block !important; }
-      body.print-monitoring .card-box { background: #ffffff !important; color: #000000 !important; border: none !important; padding: 0 !important; margin: 0 !important; }
-      body.print-monitoring .filter-bar, body.print-monitoring .col-aksi, body.print-monitoring td.col-aksi { display: none !important; }
-      body.print-monitoring .mon-print-header { display: block !important; margin-bottom: 12px; color: #000000 !important; }
-      body.print-monitoring .table-wrap { border: 1px solid #000000 !important; overflow: visible !important; }
-      body.print-monitoring table.data-table { min-width: 0 !important; width: 100% !important; font-size: 9pt !important; }
-      body.print-monitoring table.data-table th, body.print-monitoring table.data-table td { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000 !important; padding: 5px 6px !important; }
-      body.print-monitoring .badge-status, body.print-monitoring .pill { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000 !important; }
-      body:not(.print-monitoring) #tab-penomoran, body:not(.print-monitoring) #tab-monitoring { display: none !important; }
-      body:not(.print-monitoring) #tab-generator { display: block !important; }
-      body:not(.print-monitoring) .container-main, body:not(.print-monitoring) .workspace, body:not(.print-monitoring) .preview-wrap { display: block !important; padding: 0 !important; margin: 0 !important; background: #ffffff !important; max-width: none !important; overflow: visible !important; }
-      .paper-a4 { width: 100% !important; min-height: auto !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; color: #000000 !important; background: #ffffff !important; page-break-after: always; break-after: page; }
-      .paper-a4:last-child { page-break-after: auto; break-after: auto; }
-      .paper-a4 *, .editable-red, body.hide-red .editable-red { color: #000000 !important; -webkit-text-fill-color: #000000 !important; }
-    }
+  @page {
+    size: 215mm 330mm portrait;
+    margin: 0;
+  }
+  html, body { background: #ffffff !important; color: #000000 !important; width: 100%; height: auto; }
+  header.app-header, .conn-bar, .alert-banner, .nav-tabs, .form-card, .modal-backdrop, .no-print { display: none !important; }
+  body.print-monitoring #tab-penomoran, body.print-monitoring #tab-generator { display: none !important; }
+  body.print-monitoring #tab-monitoring { display: block !important; }
+  body.print-monitoring .card-box { background: #ffffff !important; color: #000000 !important; border: none !important; padding: 15mm !important; margin: 0 !important; }
+  body.print-monitoring .filter-bar, body.print-monitoring .col-aksi, body.print-monitoring td.col-aksi { display: none !important; }
+  body.print-monitoring .mon-print-header { display: block !important; margin-bottom: 12px; color: #000000 !important; }
+  body.print-monitoring .table-wrap { border: 1px solid #000000 !important; overflow: visible !important; }
+  body.print-monitoring table.data-table { min-width: 0 !important; width: 100% !important; font-size: 9pt !important; }
+  body.print-monitoring table.data-table th, body.print-monitoring table.data-table td { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000 !important; padding: 5px 6px !important; }
+  body.print-monitoring .badge-status, body.print-monitoring .pill { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000 !important; }
+  body:not(.print-monitoring) #tab-penomoran, body:not(.print-monitoring) #tab-monitoring { display: none !important; }
+  body:not(.print-monitoring) #tab-generator { display: block !important; }
+  body:not(.print-monitoring) .container-main, body:not(.print-monitoring) .workspace, body:not(.print-monitoring) .preview-wrap { display: block !important; padding: 0 !important; margin: 0 !important; background: #ffffff !important; max-width: none !important; overflow: visible !important; }
+  .paper-a4 {
+    width: 215mm !important;
+    min-height: 325mm !important;
+    padding: 58mm 20mm 15mm 23mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .paper-a4:last-child { page-break-after: auto; break-after: auto; }
+  .paper-a4 *, .editable-red, body.hide-red .editable-red { color: #000000 !important; -webkit-text-fill-color: #000000 !important; }
+}
   </style>
 </head>
 <body>

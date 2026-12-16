@@ -3,1412 +3,1532 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIP-SKPLT &amp; SKPLH | Tim Mutasi OSDM</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <title>SIP-SKPLT &amp; SKPLH — Penomoran, Surat Perintah Plt &amp; Monitoring 90 Hari</title>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #162032;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --red-field: #dc2626;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: #f59e0b;
+      --warn-text: #fbbf24;
+      --proc-bg: rgba(56, 189, 248, 0.14);
+      --proc-border: #0284c7;
+      --proc-text: #38bdf8;
+      --ok-bg: rgba(34, 197, 94, 0.14);
+      --ok-border: #22c55e;
+      --ok-text: #4ade80;
+      --info-bg: rgba(148, 163, 184, 0.14);
+      --info-border: #94a3b8;
+      --info-text: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header.app-header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header.app-header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    header.app-header p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      background: #1e3a5f;
+    }
+
+    button.primary { background: #0284c7; border-color: #0284c7; color: #fff; }
+    button.primary:hover { background: #0369a1; }
+    button.success { background: #15803d; border-color: #15803d; color: #fff; }
+    button.success:hover { background: #166534; }
+    button.warn-btn { background: #d97706; border-color: #d97706; color: #fff; }
+    button.warn-btn:hover { background: #b45309; }
+
+    button.lock-btn {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+
+    button.lock-btn:hover {
+      background: rgba(239, 68, 68, 0.28);
+      border-color: #f87171;
+    }
+
+    button.unlock-btn {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: #f59e0b;
+      color: #fcd34d;
+    }
+
+    .container-main {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 16px 20px 32px;
+    }
+
+    .conn-bar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .conn-bar input {
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #0b1220;
+      color: #fff;
+      font-size: 12px;
+      width: 340px;
+      max-width: 100%;
+    }
+
+    .alert-banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .alert-banner-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--warn-text);
+    }
+
+    .alert-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: #f8fafc;
+      line-height: 1.45;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: var(--panel);
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .tab-btn:hover { color: #fff; background: var(--panel-2); }
+    .tab-btn.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-size: 21px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: #fff;
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .card-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-top h2 {
+      margin: 0;
+      font-size: 15px;
+      color: var(--accent);
+    }
+
+    .summary-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #0b1220;
+    }
+
+    .pill.ok { border-color: var(--ok-border); color: var(--ok-text); background: var(--ok-bg); }
+    .pill.warn { border-color: var(--warn-border); color: var(--warn-text); background: var(--warn-bg); }
+    .pill.proc { border-color: var(--proc-border); color: var(--proc-text); background: var(--proc-bg); }
+    .pill.info { border-color: var(--info-border); color: var(--info-text); background: var(--info-bg); }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .filter-bar input,
+    .filter-bar select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1220;
+      color: #fff;
+      font-size: 12.5px;
+    }
+
+    .filter-bar input { min-width: 240px; flex: 1; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      min-width: 980px;
+    }
+
+    table.data-table th {
+      background: #0b1220;
+      color: #cbd5e1;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #263349;
+      vertical-align: top;
+      color: #e2e8f0;
+    }
+
+    table.data-table tr:hover td { background: rgba(56, 189, 248, 0.06); }
+
+    .badge-status {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+    .badge-proc { background: var(--proc-bg); color: var(--proc-text); border: 1px solid var(--proc-border); }
+    .badge-info { background: var(--info-bg); color: var(--info-text); border: 1px solid var(--info-border); }
+    .badge-chain { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid #0284c7; }
+
+    .chain-sub { font-size: 11px; color: #94a3b8; margin-top: 3px; }
+    .btn-mini { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 435px 1fr;
+      gap: 20px;
+    }
+
+    .form-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+    }
+
+    .form-card h2 {
+      font-size: 15px;
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--accent);
+    }
+
+    .import-box {
+      background: #0b1220;
+      border: 1px dashed #38bdf8;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .import-box-title { font-size: 12.5px; font-weight: 700; color: #38bdf8; margin-bottom: 8px; }
+    .import-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .queue-list { margin-top: 8px; max-height: 130px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+
+    .queue-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 6px;
+      background: #162032;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .queue-item.active { border-color: #38bdf8; background: #1e3a5f; }
+    .queue-item small { color: var(--muted); display: block; font-size: 11px; }
+
+    .field-group { margin-bottom: 11px; }
+    .field-group label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 4px; font-weight: 600; }
+
+    .field-group input,
+    .field-group textarea,
+    .field-group select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1220;
+      color: #fff;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .field-group textarea { min-height: 58px; resize: vertical; }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .check-item { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; color: #e2e8f0; line-height: 1.35; }
+    .check-item input { width: auto; margin-top: 2px; }
+
+    .preview-wrap {
+      background: #334155;
+      border-radius: 12px;
+      padding: 20px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .paper-a4 {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      color: #000000;
+      padding: 20mm 22mm 20mm 25mm;
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.38;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .doc-title { text-align: center; font-weight: bold; font-size: 12pt; text-decoration: underline; text-underline-offset: 3px; margin-bottom: 4px; }
+    .doc-number { text-align: center; font-size: 11pt; margin-bottom: 18px; }
+    .menunjuk-heading { text-align: center; font-size: 11pt; text-decoration: underline; text-underline-offset: 3px; margin: 14px 0 10px; }
+
+    .editable-red { color: var(--red-field); }
+    body.hide-red .editable-red { color: #000000; }
+
+    table.layout-table { width: 100%; border-collapse: collapse; vertical-align: top; }
+    table.layout-table > tbody > tr > td { vertical-align: top; padding: 2px 0; }
+    .col-label { width: 110px; text-align: left; }
+    .col-colon { width: 14px; text-align: center; }
+    .col-num { width: 22px; text-align: left; }
+
+    .sub-table { width: 100%; border-collapse: collapse; }
+    .sub-table > tbody > tr > td { padding: 1.5px 0; vertical-align: top; text-align: justify; }
+    .sub-label { width: 145px; text-align: left !important; }
+    .sub-colon { width: 14px; text-align: center !important; }
+
+    .ttd-block { margin-top: 26px; display: flex; justify-content: flex-end; }
+    .ttd-inner { width: 315px; }
+    .ttd-date-row { display: flex; justify-content: flex-start; margin-bottom: 4px; }
+    .ttd-date-label { width: 115px; }
+    .ttd-date-val { flex: 1; }
+    .ttd-jabatan { margin-top: 6px; font-weight: bold; margin-bottom: 66px; }
+    .ttd-nama { font-weight: bold; }
+
+    .tembusan-block { margin-top: 22px; font-size: 10.5pt; }
+    .tembusan-block ol { margin: 4px 0 0 18px; padding: 0; }
+    .tembusan-block li { text-align: justify; margin-bottom: 2px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+    }
+
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .status-toast { margin-top: 8px; font-size: 12px; color: #38bdf8; min-height: 18px; }
+    .mon-print-header { display: none; }
+
+    @media (max-width: 1200px) {
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .workspace { grid-template-columns: 1fr; }
+      .form-card { max-height: none; }
+      .modal-grid { grid-template-columns: 1fr; }
+    }
+
     @media print {
-      .no-print { display: none !important; }
-      body { background: #fff !important; }
-      .print-shadow-none { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      @page { size: A4 portrait; margin: 15mm 15mm 15mm 15mm; }
+      html, body { background: #ffffff !important; color: #000000 !important; width: 100%; height: auto; }
+      header.app-header, .conn-bar, .alert-banner, .nav-tabs, .form-card, .modal-backdrop { display: none !important; }
+      body.print-monitoring #tab-penomoran, body.print-monitoring #tab-generator { display: none !important; }
+      body.print-monitoring #tab-monitoring { display: block !important; }
+      body.print-monitoring .card-box { background: #ffffff !important; color: #000000 !important; border: none !important; padding: 0 !important; margin: 0 !important; }
+      body.print-monitoring .filter-bar, body.print-monitoring .col-aksi, body.print-monitoring td.col-aksi { display: none !important; }
+      body.print-monitoring .mon-print-header { display: block !important; margin-bottom: 12px; color: #000000 !important; }
+      body.print-monitoring .table-wrap { border: 1px solid #000000 !important; overflow: visible !important; }
+      body.print-monitoring table.data-table { min-width: 0 !important; width: 100% !important; font-size: 9pt !important; }
+      body.print-monitoring table.data-table th, body.print-monitoring table.data-table td { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000 !important; padding: 5px 6px !important; }
+      body.print-monitoring .badge-status, body.print-monitoring .pill { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000 !important; }
+      body:not(.print-monitoring) #tab-penomoran, body:not(.print-monitoring) #tab-monitoring { display: none !important; }
+      body:not(.print-monitoring) #tab-generator { display: block !important; }
+      body:not(.print-monitoring) .container-main, body:not(.print-monitoring) .workspace, body:not(.print-monitoring) .preview-wrap { display: block !important; padding: 0 !important; margin: 0 !important; background: #ffffff !important; max-width: none !important; overflow: visible !important; }
+      .paper-a4 { width: 100% !important; min-height: auto !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; color: #000000 !important; background: #ffffff !important; page-break-after: always; break-after: page; }
+      .paper-a4:last-child { page-break-after: auto; break-after: auto; }
+      .paper-a4 *, .editable-red, body.hide-red .editable-red { color: #000000 !important; -webkit-text-fill-color: #000000 !important; }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
-
-  <!-- TOP NAVBAR -->
-  <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white shadow-lg no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-      <div class="flex items-center gap-3.5">
-        <div class="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
-        </div>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2 py-0.5 text-[11px] font-bold tracking-wider uppercase rounded bg-amber-400 text-slate-950">Tim Mutasi OSDM</span>
-            <span id="connectionBadge" class="px-2 py-0.5 text-[11px] font-medium rounded bg-slate-800 text-slate-300 border border-slate-700 flex items-center gap-1.5">
-              <span id="connectionDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-              <span id="connectionText">Mode Lokal (Siap Dihubungkan)</span>
-            </span>
-          </div>
-          <h1 class="text-lg sm:text-xl font-bold tracking-tight mt-1">
-            SIP-SKPLT &amp; SKPLH <span class="text-slate-300 font-normal">| Penomoran SK Plt &amp; Plh</span>
-          </h1>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2">
-        <button onclick="openModal('create')" class="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm shadow-sm transition flex items-center gap-1.5 cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-          Tambah / Booking SK
-        </button>
-        <button onclick="openSettingsModal()" class="px-3.5 py-2 rounded-lg bg-blue-900/70 hover:bg-blue-800 text-blue-100 border border-blue-700/60 font-medium text-sm transition flex items-center gap-1.5 cursor-pointer">
-          <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
-          Koneksi Google Sheets
-        </button>
-        <button onclick="exportCSV()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-medium text-sm transition flex items-center gap-1.5 cursor-pointer">
-          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          Ekspor CSV
-        </button>
-        <button onclick="window.print()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-medium text-sm transition flex items-center gap-1.5 cursor-pointer">
-          <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-          Cetak
-        </button>
-      </div>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>SIP-SKPLT &amp; SKPLH — Tim Mutasi OSDM</h1>
+      <p>Penomoran &amp; Kunci SK Terbit • Cetak Surat Perintah Plt • Monitoring 90 Hari (Tgl TTD = Hari ke-1)</p>
+    </div>
+    <div class="toolbar">
+      <button type="button" id="btnToggleRed" onclick="toggleRedHighlight()">Mode Warna Merah: AKTIF</button>
+      <button type="button" onclick="syncFromCloud()">Muat Ulang Data</button>
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
-
-    <!-- PRINT HEADER (ONLY VISIBLE ON PRINT) -->
-    <div class="hidden print:block border-b-2 border-slate-800 pb-3 mb-4">
-      <h2 class="text-xl font-bold text-slate-900">BUKU AGENDA PENOMORAN SK PLT &amp; SK PLH</h2>
-      <p class="text-sm text-slate-600">Tim Mutasi OSDM — Dicetak pada: <span id="printDate"></span></p>
+  <div class="container-main">
+    <!-- Koneksi Google Apps Script (Opsional: jika kosong otomatis pakai penyimpanan lokal browser) -->
+    <div class="conn-bar">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <strong>Endpoint Apps Script:</strong>
+        <input type="text" id="gasUrlInput" placeholder="Tempel URL Web App /exec di sini (kosong = mode lokal)" />
+        <button type="button" class="primary btn-mini" onclick="saveGasUrl()">Simpan URL</button>
+      </div>
+      <span id="connStatusText" style="color:#94a3b8;">Mode Lokal (Browser)</span>
     </div>
 
-    <!-- STATS CARDS -->
-    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3.5 no-print">
-      <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Nomor Berikutnya</p>
-        <p id="statNextNum" class="text-2xl font-bold font-mono-code text-blue-900 mt-1">29</p>
-        <p id="statNextPreview" class="text-[11px] text-slate-500 font-mono-code truncate mt-0.5">PLT-29/MS/11/2026</p>
+    <!-- Banner Peringatan Plt Aktif <= 15 Hari -->
+    <section class="alert-banner" id="alertBanner" style="display:none;">
+      <div class="alert-banner-header">
+        <span>Notifikasi Penugasan Plt Aktif Mendekati Batas 90 Hari (Sisa ≤ 15 Hari)</span>
+        <span id="alertBannerCount" style="font-size:12px;"></span>
       </div>
-      <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Agenda</p>
-        <p id="statTotal" class="text-2xl font-bold text-slate-800 mt-1">0</p>
-        <p class="text-[11px] text-slate-400 mt-0.5">Seluruh SK tercatat</p>
-      </div>
-      <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">SK Plt / SK Plh</p>
-        <p class="text-2xl font-bold text-slate-800 mt-1">
-          <span id="statPlt" class="text-indigo-700">0</span>
-          <span class="text-slate-300 font-normal mx-1">/</span>
-          <span id="statPlh" class="text-cyan-700">0</span>
-        </p>
-        <p class="text-[11px] text-slate-400 mt-0.5">Pelaksana Tugas / Harian</p>
-      </div>
-      <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Sudah Terbit</p>
-        <p id="statTerbit" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
-        <p class="text-[11px] text-slate-400 mt-0.5">SK final diterbitkan</p>
-      </div>
-      <div class="bg-amber-50/70 rounded-xl p-4 border border-amber-200 shadow-sm col-span-2 lg:col-span-1">
-        <p class="text-xs font-semibold text-amber-800 uppercase tracking-wider">Nomor Dibooking</p>
-        <p id="statBooking" class="text-2xl font-bold text-amber-600 mt-1">0</p>
-        <p id="statBookingList" class="text-[11px] text-amber-700 font-mono-code truncate mt-0.5">-</p>
-      </div>
+      <ul class="alert-list" id="alertList"></ul>
     </section>
 
-    <!-- BOOKING REMINDER BANNER -->
-    <div id="bookingBanner" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
-      <div class="flex items-start sm:items-center gap-2.5">
-        <span class="p-1.5 rounded-lg bg-amber-100 text-amber-700 shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        </span>
-        <div class="text-sm text-amber-900">
-          <span class="font-semibold">Perhatian Nomor Dibooking:</span>
-          <span id="bookingBannerText">Terdapat nomor yang masih berstatus Dibooking.</span>
-        </div>
-      </div>
-      <button onclick="filterByStatus('Dibooking')" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shrink-0 cursor-pointer self-start sm:self-auto">
-        Tampilkan Nomor Booking
-      </button>
-    </div>
+    <nav class="nav-tabs">
+      <button type="button" class="tab-btn active" id="btnTabPenomoran" onclick="switchTab('penomoran')">1. Penomoran &amp; Booking SK</button>
+      <button type="button" class="tab-btn" id="btnTabGenerator" onclick="switchTab('generator')">2. Cetak Surat Perintah Plt</button>
+      <button type="button" class="tab-btn" id="btnTabMonitoring" onclick="switchTab('monitoring')">3. Monitoring 90 Hari</button>
+    </nav>
 
-    <!-- SEARCH & FILTER BAR -->
-    <section class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm no-print">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-        <div class="md:col-span-5 relative">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          <input type="text" id="searchInput" oninput="renderTable()" placeholder="Cari nomor SK, nama pejabat, NIP, jabatan, unit kerja, PIC..." class="w-full pl-10 pr-4 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" />
+    <!-- TAB 1: PENOMORAN -->
+    <section class="tab-pane active" id="tab-penomoran">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">Nomor Berikutnya</div><div class="stat-val" id="statNextNum">-</div><div class="stat-sub" id="statNextPreview">-</div></div>
+        <div class="stat-card"><div class="stat-label">Total Agenda</div><div class="stat-val" id="statTotal">0</div><div class="stat-sub">Seluruh SK tercatat</div></div>
+        <div class="stat-card"><div class="stat-label">SK Plt / SK Plh</div><div class="stat-val" id="statPltPlh">0 / 0</div><div class="stat-sub">Pelaksana Tugas / Harian</div></div>
+        <div class="stat-card"><div class="stat-label">Nomor Dibooking</div><div class="stat-val" style="color:#fbbf24;" id="statBooking">0</div><div class="stat-sub" id="statBookingList">-</div></div>
+        <div class="stat-card"><div class="stat-label">Dalam Proses</div><div class="stat-val" style="color:#38bdf8;" id="statProses">0</div><div class="stat-sub">Sedang diproses / TTE</div></div>
+        <div class="stat-card"><div class="stat-label">Sudah Terbit (🔒)</div><div class="stat-val" style="color:#4ade80;" id="statTerbit">0</div><div class="stat-sub">Terkunci otomatis</div></div>
+      </div>
+
+      <div class="card-box">
+        <div class="card-top">
+          <h2>Agenda Penomoran SK Plt &amp; SK Plh (Data_SK)</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="warn-btn" onclick="openSkModal('create')">+ Tambah / Booking SK</button>
+            <button type="button" class="primary" onclick="switchTab('generator')">Ke Generator Surat Plt →</button>
+          </div>
         </div>
-        <div class="md:col-span-2">
-          <select id="filterJenis" onchange="renderTable()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+        <div class="filter-bar">
+          <input type="text" id="searchPenomoran" placeholder="Cari nomor SK, nama pejabat, NIP, jabatan, unit kerja, PIC..." oninput="renderPenomoran()" />
+          <select id="filterJenisSk" onchange="renderPenomoran()">
             <option value="ALL">Semua Jenis SK</option>
             <option value="SK Plt">SK Plt</option>
             <option value="SK Plh">SK Plh</option>
           </select>
-        </div>
-        <div class="md:col-span-2">
-          <select id="filterStatus" onchange="renderTable()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+          <select id="filterStatusSk" onchange="renderPenomoran()">
             <option value="ALL">Semua Status</option>
-            <option value="Terbit">Terbit</option>
             <option value="Dibooking">Dibooking</option>
+            <option value="Proses">Proses</option>
+            <option value="Terbit">Terbit</option>
           </select>
         </div>
-        <div class="md:col-span-3 flex items-center justify-end gap-2">
-          <button onclick="resetFilters()" class="px-3 py-2 text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition cursor-pointer">
-            Reset Filter
-          </button>
-          <button onclick="syncFromServer()" id="btnRefresh" class="px-3.5 py-2 text-xs font-semibold text-blue-900 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
-            <svg id="refreshIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-            Muat Ulang
-          </button>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>No.</th><th>Nomor SK Lengkap</th><th>Jenis</th><th>Status</th><th>Tanggal SK</th>
+                <th>Pejabat &amp; NIP</th><th>Jabatan Plt/Plh &amp; Unit Kerja</th><th>PIC / Keterangan</th><th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="penomoranBody"></tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- DATA TABLE -->
-    <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden print-shadow-none">
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="bg-slate-800 text-white text-xs uppercase tracking-wider">
-              <th class="py-3 px-3.5 font-semibold w-14 text-center">No</th>
-              <th class="py-3 px-3.5 font-semibold">Nomor SK Lengkap</th>
-              <th class="py-3 px-3.5 font-semibold w-24 text-center">Jenis</th>
-              <th class="py-3 px-3.5 font-semibold w-28 text-center">Status</th>
-              <th class="py-3 px-3.5 font-semibold w-28">Tanggal SK</th>
-              <th class="py-3 px-3.5 font-semibold">Pejabat &amp; NIP</th>
-              <th class="py-3 px-3.5 font-semibold">Jabatan Plt/Plh &amp; Unit Kerja</th>
-              <th class="py-3 px-3.5 font-semibold">PIC / Keterangan</th>
-              <th class="py-3 px-3.5 font-semibold text-right no-print w-36">Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="tableBody" class="divide-y divide-slate-200 text-sm">
-            <!-- Rows injected via JS -->
-          </tbody>
-        </table>
+    <!-- TAB 2: GENERATOR SURAT PLT -->
+    <section class="tab-pane" id="tab-generator">
+      <div class="card-box" style="margin-bottom:14px; padding:12px 16px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div style="font-size:12.5px; color:#cbd5e1;">
+            <strong>Integrasi Agenda Penomoran:</strong> Tarik data SK Plt dari Tab 1 agar nomor &amp; data pejabat otomatis terisi.
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <select id="selectFromAgenda" style="padding:7px 10px; border-radius:8px; border:1px solid #334155; background:#0b1220; color:#fff; font-size:12.5px; max-width:360px;"></select>
+            <button type="button" class="primary" onclick="pullFromAgenda()">Tarik ke Form</button>
+            <button type="button" class="success" onclick="simpanKeSimulasi()">Simpan &amp; Update Monitoring</button>
+            <button type="button" onclick="printSingle()">Cetak 1 Surat</button>
+            <button type="button" class="success" id="btnPrintAll" style="display:none;" onclick="printAllImported()">Cetak Semua Import (0)</button>
+          </div>
+        </div>
       </div>
-      <div id="emptyState" class="hidden py-12 text-center px-4">
-        <p class="text-slate-500 font-medium">Tidak ada data penomoran SK yang sesuai dengan filter.</p>
+
+      <main class="workspace">
+        <section class="form-card">
+          <div class="import-box">
+            <div class="import-box-title">Import Data Excel (.xlsx / .xls / .csv)</div>
+            <div class="import-actions">
+              <button type="button" onclick="downloadTemplateExcel()">Download Template Excel</button>
+              <button type="button" class="primary" onclick="document.getElementById('fileExcel').click()">Upload File Excel</button>
+              <input type="file" id="fileExcel" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleExcelUpload(event)" />
+            </div>
+            <div class="queue-list" id="queueList"></div>
+          </div>
+
+          <h2>Detail Redaksi Surat Perintah Plt</h2>
+          <div class="field-group"><label for="nomorSurat">Nomor Surat</label><input type="text" id="nomorSurat" value="PLT-34/MS/12/2026" oninput="syncFormToQueue(); renderSingleDoc();" /></div>
+          <div class="field-group">
+            <label>Dasar Hukum Kondisional (Sesuai Satker/Unit)</label>
+            <div class="check-list">
+              <label class="check-item"><input type="checkbox" id="optKomnas" onchange="syncFormToQueue(); renderSingleDoc();" /><span>Permensos No. 10 Tahun 2021 (Sekretariat Komisi Nasional Disabilitas)</span></label>
+              <label class="check-item"><input type="checkbox" id="optBbppks" onchange="syncFormToQueue(); renderSingleDoc();" /><span>Permensos No. 2 Tahun 2022 (Balai Besar Pendidikan dan Pelatihan Kesejahteraan Sosial)</span></label>
+              <label class="check-item"><input type="checkbox" id="optRehsos" onchange="syncFormToQueue(); renderSingleDoc();" /><span>Permensos No. 3 Tahun 2022 jo. Permensos No. 6 Tahun 2024 (UPT Ditjen Rehsos &amp; Sentra)</span></label>
+              <label class="check-item"><input type="checkbox" id="optPoltek" onchange="syncFormToQueue(); renderSingleDoc();" /><span>Permensos No. 6 Tahun 2022 (Politeknik Kesejahteraan Sosial Bandung)</span></label>
+            </div>
+          </div>
+          <div class="field-group"><label for="namaPegawai">Nama Lengkap &amp; Gelar</label><input type="text" id="namaPegawai" value="FAISAL S.ST, M.Si" oninput="syncFormToQueue(); renderSingleDoc();" /></div>
+          <div class="field-group"><label for="nipPegawai">NIP</label><input type="text" id="nipPegawai" value="197611062005021001" oninput="syncFormToQueue(); renderSingleDoc();" /></div>
+          <div class="field-group"><label for="ttlPegawai">Tempat, Tanggal Lahir</label><input type="text" id="ttlPegawai" value="Bandrong, 6 November 1976" oninput="syncFormToQueue(); renderSingleDoc();" /></div>
+          <div class="field-group"><label for="pangkatGol">Pangkat / Gol. Ruang</label><input type="text" id="pangkatGol" value="Pembina Utama Muda (IV/c)" oninput="syncFormToQueue(); renderSingleDoc();" /></div>
+          <div class="field-group"><label for="jabatanDefinitif">Jabatan Definitif</label><textarea id="jabatanDefinitif" oninput="syncFormToQueue(); renderSingleDoc();">Direktur Perlindungan Sosial Non Kebencanaan, Direktorat Jenderal Perlindungan dan Jaminan Sosial, Kementerian Sosial</textarea></div>
+          <div class="field-group"><label for="jabatanPlt">Jabatan Pelaksana Tugas (Plt.)</label><textarea id="jabatanPlt" oninput="syncFormToQueue(); renderSingleDoc();">Direktur Jenderal Perlindungan dan Jaminan Sosial, Kementerian Sosial</textarea></div>
+          <div class="field-group"><label for="tempatPenetapan">Ditetapkan di</label><input type="text" id="tempatPenetapan" value="Jakarta" oninput="syncFormToQueue(); renderSingleDoc();" /></div>
+          <div class="field-group"><label for="tanggalPenetapan">Tanggal Penandatanganan / Ditetapkan (Hari ke-1)</label><input type="text" id="tanggalPenetapan" value="1 Desember 2026" oninput="syncFormToQueue(); renderSingleDoc();" /></div>
+          <div class="field-group"><label for="jabatanPenandatangan">Jabatan Penandatangan</label><input type="text" id="jabatanPenandatangan" value="MENTERI SOSIAL REPUBLIK INDONESIA," oninput="syncFormToQueue(); renderSingleDoc();" /></div>
+          <div class="field-group"><label for="namaPenandatangan">Nama Penandatangan</label><input type="text" id="namaPenandatangan" value="SAIFULLAH YUSUF" oninput="syncFormToQueue(); renderSingleDoc();" /></div>
+          <div class="field-group"><label for="tembusanList">Tembusan (1 baris = 1 poin)</label><textarea id="tembusanList" oninput="syncFormToQueue(); renderSingleDoc();">Para Pejabat Pimpinan Tinggi Madya di Lingkungan Kementerian Sosial;
+Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea></div>
+          <div class="status-toast" id="statusToast"></div>
+        </section>
+
+        <section class="preview-wrap" id="previewWrap"></section>
+      </main>
+    </section>
+
+    <!-- TAB 3: MONITORING 90 HARI -->
+    <section class="tab-pane" id="tab-monitoring">
+      <div class="card-box">
+        <div class="mon-print-header" id="monPrintHeader">
+          <h3>LAPORAN MONITORING MASA PENUGASAN PELAKSANA TUGAS (PLT) — 90 HARI</h3>
+          <p id="monPrintMeta"></p>
+        </div>
+        <div class="card-top">
+          <h2>Monitoring Penugasan Plt (90 Hari, Tanggal Penandatanganan = Hari ke-1)</h2>
+          <div class="summary-pills" id="summaryPills"></div>
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="searchMonitoring" placeholder="Cari nama pegawai, NIP, nomor surat, rantai SK, atau jabatan Plt..." oninput="renderMonitoring()" />
+          <select id="filterStatusPlt" onchange="renderMonitoring()">
+            <option value="ALL">Semua Status</option>
+            <option value="WARN">Mau Habis (≤ 15 Hari)</option>
+            <option value="AKTIF">Aktif (&gt; 15 Hari)</option>
+            <option value="SELESAI">Selesai / Berakhir</option>
+            <option value="DIPERPANJANG">Diperpanjang (Arsip)</option>
+          </select>
+          <button type="button" class="success" onclick="exportMonitoringExcel()">Export Excel (.xlsx)</button>
+          <button type="button" class="primary" onclick="printMonitoringPdf()">Cetak PDF Monitoring</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>No.</th><th>Nomor Surat &amp; Periode</th><th>Nama &amp; NIP</th><th>Jabatan Plt</th>
+                <th>Tgl TTD (Hari ke-1)</th><th>Hari ke-90</th><th>Sisa Hari</th><th>Status</th><th class="col-aksi">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="monitoringBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 no-print">
-    SIP-SKPLT &amp; SKPLH — Tim Mutasi OSDM &bull; Format Penomoran Semi-Otomatis (<span class="font-mono-code">PLT-&lt;nomor&gt;/MS/&lt;bulan&gt;/&lt;tahun&gt;</span>)
-  </footer>
-
-  <!-- MODAL: TAMBAH / BOOKING / EDIT SK -->
-  <div id="skModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200 my-8">
-      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
-        <div>
-          <h3 id="modalTitle" class="text-lg font-bold">Tambah / Booking Nomor SK</h3>
-          <p class="text-xs text-slate-300 mt-0.5">Nomor urut terisi otomatis, kode jenis surat bebas diketik sesuai kebutuhan</p>
-        </div>
-        <button onclick="closeModal()" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+  </div>
+<!-- MODAL TAMBAH / BOOKING / EDIT SK -->
+  <div class="modal-backdrop" id="skModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 id="skModalTitle" style="margin:0; font-size:15px; color:#38bdf8;">Tambah / Booking SK</h3>
+        <button type="button" onclick="closeSkModal()">Tutup</button>
       </div>
-
-      <form id="skForm" onsubmit="handleFormSubmit(event)" class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
-        <input type="hidden" id="editId" />
-
-        <!-- MODE SELECTOR: TERBIT vs BOOKING -->
-        <div class="grid grid-cols-2 gap-3 p-1 bg-slate-100 rounded-xl border border-slate-200">
-          <button type="button" id="btnModeTerbit" onclick="setFormStatus('Terbit')" class="py-2 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer bg-emerald-600 text-white shadow-xs">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            Langsung Terbit SK
-          </button>
-          <button type="button" id="btnModeBooking" onclick="setFormStatus('Dibooking')" class="py-2 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer text-slate-600 hover:text-slate-900">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            Booking Nomor Dulu
-          </button>
-        </div>
-        <input type="hidden" id="formStatus" value="Terbit" />
-
-        <!-- JENIS SK & TANGGAL -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Jenis SK</label>
-            <select id="formJenis" onchange="onJenisChange()" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none font-medium">
-              <option value="SK Plt">SK Plt (Pelaksana Tugas)</option>
-              <option value="SK Plh">SK Plh (Pelaksana Harian)</option>
+      <form id="skModalForm" onsubmit="saveSkModal(event)">
+        <input type="hidden" id="skEditId" />
+        <div class="modal-grid">
+          <div class="field-group">
+            <label>Jenis SK</label>
+            <select id="skJenis">
+              <option value="SK Plt">SK Plt</option>
+              <option value="SK Plh">SK Plh</option>
             </select>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Tanggal SK / Booking</label>
-            <input type="date" id="formTanggal" onchange="onDateChange()" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+          <div class="field-group">
+            <label>Status</label>
+            <select id="skStatus">
+              <option value="Dibooking">Dibooking</option>
+              <option value="Proses">Proses</option>
+              <option value="Terbit">Terbit</option>
+            </select>
           </div>
+          <div class="field-group"><label>Nomor Urut</label><input type="text" id="skUrut" required /></div>
+          <div class="field-group"><label>Kode Surat (Bulan/Tahun)</label><input type="text" id="skKode" value="/MS/12/2026" required /></div>
+          <div class="field-group"><label>Tanggal SK (YYYY-MM-DD)</label><input type="date" id="skTanggal" required /></div>
+          <div class="field-group"><label>PIC Booking / Operator</label><input type="text" id="skPic" placeholder="Contoh: Toni" /></div>
+          <div class="field-group"><label>Nama Pejabat</label><input type="text" id="skNama" /></div>
+          <div class="field-group"><label>NIP</label><input type="text" id="skNip" /></div>
+          <div class="field-group"><label>Jabatan Plt / Plh</label><input type="text" id="skJabatan" /></div>
+          <div class="field-group"><label>Unit Kerja</label><input type="text" id="skUnit" /></div>
         </div>
-
-        <!-- PENOMORAN SEMI-OTOMATIS (3 BAGIAN) -->
-        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-blue-950 uppercase tracking-wider">Format Nomor SK (Semi-Otomatis &amp; Bebas Edit)</span>
-            <span id="dupWarning" class="hidden text-xs font-semibold text-red-600 bg-red-50 px-2 py-0.5 rounded border border-red-200">Nomor urut sudah dipakai!</span>
-          </div>
-
-          <div class="grid grid-cols-12 gap-2.5">
-            <div class="col-span-4 sm:col-span-3">
-              <label class="block text-[11px] font-medium text-slate-600 mb-1">Awalan</label>
-              <input type="text" id="formAwalan" oninput="updateNumberPreview()" value="PLT-" placeholder="PLT-" class="w-full px-3 py-2 text-sm font-mono-code font-semibold border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none" />
-            </div>
-            <div class="col-span-4 sm:col-span-3">
-              <label class="block text-[11px] font-medium text-slate-600 mb-1">Nomor Urut</label>
-              <input type="text" id="formNomorUrut" oninput="updateNumberPreview()" required placeholder="29" class="w-full px-3 py-2 text-sm font-mono-code font-bold text-blue-900 border border-blue-400 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none" />
-            </div>
-            <div class="col-span-12 sm:col-span-6">
-              <label class="block text-[11px] font-medium text-slate-600 mb-1">Kode Jenis Surat &amp; Bulan/Tahun (Bebas Ketik)</label>
-              <input type="text" id="formKodeSurat" oninput="updateNumberPreview()" required placeholder="/MS/11/2026" class="w-full px-3 py-2 text-sm font-mono-code border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none" />
-            </div>
-          </div>
-
-          <!-- QUICK TEMPLATE CHIPS -->
-          <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-            <span class="text-[11px] text-slate-500 mr-1">Template cepat:</span>
-            <button type="button" onclick="applyKodeTemplate('/MS/11/2026')" class="px-2 py-0.5 text-[11px] font-mono-code bg-white hover:bg-blue-100 text-slate-700 border border-slate-300 rounded cursor-pointer">/MS/11/2026</button>
-            <button type="button" onclick="applyKodeTemplate('/MS/12/2026')" class="px-2 py-0.5 text-[11px] font-mono-code bg-white hover:bg-blue-100 text-slate-700 border border-slate-300 rounded cursor-pointer">/MS/12/2026</button>
-            <button type="button" onclick="applyKodeTemplate('/KP.04.01/MS/11/2026')" class="px-2 py-0.5 text-[11px] font-mono-code bg-white hover:bg-blue-100 text-slate-700 border border-slate-300 rounded cursor-pointer">/KP.04.01/MS/11/2026</button>
-            <button type="button" onclick="applyKodeTemplate('/KP.04.02/MS/11/2026')" class="px-2 py-0.5 text-[11px] font-mono-code bg-white hover:bg-blue-100 text-slate-700 border border-slate-300 rounded cursor-pointer">/KP.04.02/MS/11/2026</button>
-          </div>
-
-          <!-- LIVE PREVIEW -->
-          <div class="bg-white rounded-lg px-3.5 py-2.5 border border-blue-200 flex items-center justify-between">
-            <span class="text-xs text-slate-500">Hasil Nomor SK:</span>
-            <span id="previewNomorLengkap" class="text-base font-bold font-mono-code text-blue-950">PLT-29/MS/11/2026</span>
-          </div>
-        </div>
-
-        <!-- DETAIL PEJABAT & JABATAN -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-              Nama Pejabat <span id="reqPejabat" class="text-red-500">*</span>
-            </label>
-            <input type="text" id="formNamaPejabat" placeholder="Contoh: Andri Kurniawan Amarullah" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">NIP (18 Digit)</label>
-            <input type="text" id="formNip" placeholder="Contoh: 199107282012061001" class="w-full px-3.5 py-2 text-sm font-mono-code border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Jabatan Plt / Plh</label>
-            <input type="text" id="formJabatan" placeholder="Contoh: Plt. Kepala Subbagian Tata Usaha" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Unit Kerja</label>
-            <input type="text" id="formUnitKerja" placeholder="Contoh: Biro Umum" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-              Nama Pembooking / PIC <span id="reqPic" class="text-amber-600 hidden">*</span>
-            </label>
-            <input type="text" id="formPic" placeholder="Contoh: Rina / Andi / Dimas (Tim Mutasi)" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Keterangan / Perihal</label>
-            <input type="text" id="formKeterangan" placeholder="Catatan tambahan atau keperluan SK" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
-          </div>
-        </div>
-
-        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-200">
-          <button type="button" onclick="closeModal()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition cursor-pointer">Batal</button>
-          <button type="submit" id="btnSubmitForm" class="px-5 py-2 text-sm font-semibold text-white bg-blue-900 hover:bg-blue-800 rounded-lg shadow-sm transition cursor-pointer">
-            Simpan Data SK
-          </button>
+        <div class="field-group"><label>Keterangan (misal: Perpanjangan, Definitif, Plt Terakhir)</label><input type="text" id="skKet" /></div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+          <button type="button" onclick="closeSkModal()">Batal</button>
+          <button type="submit" class="primary">Simpan Agenda SK</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL: PENGATURAN KONEKSI GOOGLE APPS SCRIPT -->
-  <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
-      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
-        <h3 class="text-base font-bold">Koneksi Database Google Sheets (Apps Script)</h3>
-        <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="p-6 space-y-4">
-        <p class="text-xs text-slate-600 leading-relaxed">
-          Tempelkan <strong>URL Aplikasi Web (Web App URL)</strong> dari hasil <em>Deploy</em> Google Apps Script Anda di bawah ini agar aplikasi di GitHub Pages langsung membaca dan menyimpan data ke Google Sheets secara real-time.
-        </p>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">URL Web App Google Apps Script</label>
-          <input type="url" id="inputApiUrl" placeholder="https://script.google.com/macros/s/AKfycbxpQ15CpfAc8aFbkfjDlyRkVXtQg02TRqFNsi_nq66ZK-1J6Qi9j_rzmNqBX7p3Urgj/exec" class="w-full px-3.5 py-2.5 text-xs font-mono-code border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-          <button type="button" onclick="clearApiUrl()" class="px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50 rounded-lg cursor-pointer">
-            Putuskan Koneksi
-          </button>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="closeSettingsModal()" class="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Tutup</button>
-            <button type="button" onclick="saveApiUrl()" class="px-4 py-2 text-xs font-semibold text-white bg-blue-900 hover:bg-blue-800 rounded-lg shadow-sm cursor-pointer">
-              Simpan &amp; Hubungkan
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
-    <div id="toastBox" class="px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 bg-slate-900 text-white">
-      <span id="toastMsg">Berhasil</span>
-    </div>
-  </div>
-
   <script>
-    // =========================================================================
-    // 1. KONFIGURASI BACKEND GOOGLE APPS SCRIPT
-    // Jika sudah deploy Code.gs, tempel URL Web App di bawah ini (atau lewat UI)
-    // =========================================================================
-    const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbxpQ15CpfAc8aFbkfjDlyRkVXtQg02TRqFNsi_nq66ZK-1J6Qi9j_rzmNqBX7p3Urgj/exec";
-    const STORAGE_KEY_DATA = "sip_skplt_osdm_records_v2";
-    const STORAGE_KEY_API  = "sip_skplt_osdm_api_url_v2";
+    const KEY_SK = "sip_skplt_data_sk_v3";
+    const KEY_DETAIL = "sip_skplt_detail_plt_v3";
+    const KEY_GAS_URL = "sip_skplt_gas_url_v3";
+    const TENURE_DAYS = 90;
+    const WARN_DAYS = 15;
 
-    // Data awal 28 nomor riil milik Tim Mutasi OSDM (dari DB_Penomoran_SK_OSDM)
-    const INITIAL_DATA = [
-  {
-    "id": "SK-001",
-    "awalan": "PLT-",
-    "nomor_urut": "1",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-1/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "Drs. Hendra Wijaya, M.Si.",
-    "nip": "197405121999031002",
-    "jabatan_plt_plh": "Plt. Kepala Bagian Perencanaan dan Mutasi",
-    "unit_kerja": "Biro Organisasi dan SDM",
-    "pic_booking": "Rina (Tim Mutasi)",
-    "keterangan": "Mengisi kekosongan jabatan definitif",
-    "updated_at": "2026-01-12T09:15:00.000Z"
-  },
-  {
-    "id": "SK-002",
-    "awalan": "PLT-",
-    "nomor_urut": "2",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-2/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "Siti Nurhaliza, S.Sos., M.AP.",
-    "nip": "198108242006042003",
-    "jabatan_plt_plh": "Plh. Kepala Subbagian Tata Usaha",
-    "unit_kerja": "Sekretariat Jenderal",
-    "pic_booking": "Andi (Tim Mutasi)",
-    "keterangan": "Pejabat definitif mengikuti Diklat PIM II",
-    "updated_at": "2026-02-03T10:30:00.000Z"
-  },
-  {
-    "id": "SK-003",
-    "awalan": "PLT-",
-    "nomor_urut": "3",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-3/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "Bambang Sutrisno, S.H., M.H.",
-    "nip": "197811092003121001",
-    "jabatan_plt_plh": "Plt. Koordinator Kelompok Substansi Pengembangan",
-    "unit_kerja": "Pusat Pengembangan SDM",
-    "pic_booking": "Rina (Tim Mutasi)",
-    "keterangan": "Perpanjangan masa tugas Plt 3 bulan",
-    "updated_at": "2026-03-18T14:20:00.000Z"
-  },
-  {
-    "id": "SK-004",
-    "awalan": "PLT-",
-    "nomor_urut": "4",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-4/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "Plh. Kepala Bagian Umum",
-    "unit_kerja": "Biro Umum",
-    "pic_booking": "Dimas (Tim Mutasi)",
-    "keterangan": "Booking untuk penugasan dinas luar pejabat definitif minggu depan",
-    "updated_at": "2026-11-16T08:45:00.000Z"
-  },
-  {
-    "id": "SK-005",
-    "awalan": "PLT-",
-    "nomor_urut": "5",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-5/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "Plt. Kepala Balai Rehabilitasi Sosial",
-    "unit_kerja": "Direktorat Jenderal Rehabilitasi Sosial",
-    "pic_booking": "Andi (Tim Mutasi)",
-    "keterangan": "Menunggu paraf koordinasi pimpinan",
-    "updated_at": "2026-11-16T11:10:00.000Z"
-  },
-  {
-    "id": "SK-006",
-    "awalan": "PLT-",
-    "nomor_urut": "6",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-6/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-007",
-    "awalan": "PLT-",
-    "nomor_urut": "7",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-7/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-008",
-    "awalan": "PLT-",
-    "nomor_urut": "8",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-8/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-009",
-    "awalan": "PLT-",
-    "nomor_urut": "9",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-9/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-010",
-    "awalan": "PLT-",
-    "nomor_urut": "10",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-10/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-011",
-    "awalan": "PLT-",
-    "nomor_urut": "11",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-11/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-012",
-    "awalan": "PLT-",
-    "nomor_urut": "12",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-12/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-013",
-    "awalan": "PLT-",
-    "nomor_urut": "13",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-13/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-014",
-    "awalan": "PLT-",
-    "nomor_urut": "14",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-14/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-015",
-    "awalan": "PLT-",
-    "nomor_urut": "15",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-15/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-016",
-    "awalan": "PLT-",
-    "nomor_urut": "16",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-16/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-017",
-    "awalan": "PLT-",
-    "nomor_urut": "17",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-17/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-018",
-    "awalan": "PLT-",
-    "nomor_urut": "18",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-18/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-019",
-    "awalan": "PLT-",
-    "nomor_urut": "19",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-19/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-020",
-    "awalan": "PLT-",
-    "nomor_urut": "20",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-20/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-021",
-    "awalan": "PLT-",
-    "nomor_urut": "21",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-21/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-022",
-    "awalan": "PLT-",
-    "nomor_urut": "22",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-22/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-023",
-    "awalan": "PLT-",
-    "nomor_urut": "23",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-23/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-024",
-    "awalan": "PLT-",
-    "nomor_urut": "24",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-24/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-025",
-    "awalan": "PLT-",
-    "nomor_urut": "25",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-25/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-026",
-    "awalan": "PLT-",
-    "nomor_urut": "26",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-26/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Dibooking",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-027",
-    "awalan": "PLT-",
-    "nomor_urut": "27",
-    "kode_surat": "/MS/1/2026",
-    "nomor_lengkap": "PLT-27/MS/1/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-01-12",
-    "nama_pejabat": "",
-    "nip": "",
-    "jabatan_plt_plh": "",
-    "unit_kerja": "",
-    "pic_booking": "",
-    "keterangan": "",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  },
-  {
-    "id": "SK-028",
-    "awalan": "PLT-",
-    "nomor_urut": "28",
-    "kode_surat": "/MS/11/2026",
-    "nomor_lengkap": "PLT-28/MS/11/2026",
-    "jenis_sk": "SK Plt",
-    "status": "Terbit",
-    "tanggal_sk": "2026-11-13",
-    "nama_pejabat": "Andri Kurniawan Amarullah",
-    "nip": "199107282012061001",
-    "jabatan_plt_plh": "Plt. Kepala Subbagian Tata Usaha",
-    "unit_kerja": "Biro Umum",
-    "pic_booking": "",
-    "keterangan": "SK Plt Kepala Subbagian Tata Usaha",
-    "updated_at": "2026-11-16T08:00:00.000Z"
-  }
-];
+    const BULAN_ID = {
+      januari: 0, februari: 1, maret: 2, april: 3, mei: 4, juni: 5,
+      juli: 6, agustus: 7, september: 8, oktober: 9, november: 10, desember: 11
+    };
+    const BULAN_NAMA = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
 
-    let records = [];
-    let apiUrl = localStorage.getItem(STORAGE_KEY_API) || DEFAULT_API_URL;
+    const SEED_DATA_SK = [
+      { id: "SK-001", awalan: "PLT-", nomor_urut: "1", kode_surat: "/MS/1/2026", nomor_lengkap: "PLT-1/MS/1/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-01-01", nama_pejabat: "Masryani Mansyur", nip: "197906172010012019", jabatan_plt_plh: "Plt. Direktur Perlindungan Sosial Korban Bencana", unit_kerja: "Direktorat Perlindungan Sosial Korban Bencana", pic_booking: "", keterangan: "" },
+      { id: "SK-002", awalan: "PLT-", nomor_urut: "2", kode_surat: "/MS/1/2026", nomor_lengkap: "PLT-2/MS/1/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-01-01", nama_pejabat: "Dody Sukmono", nip: "197202201996031001", jabatan_plt_plh: "Plt. Inspektur Jenderal", unit_kerja: "Inspektorat Jenderal", pic_booking: "", keterangan: "" },
+      { id: "SK-003", awalan: "PLT-", nomor_urut: "3", kode_surat: "/MS/4/2026", nomor_lengkap: "PLT-3/MS/4/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-04-01", nama_pejabat: "Masryani Mansyur", nip: "197906172010012019", jabatan_plt_plh: "Plt. Direktur Perlindungan Sosial Korban Bencana", unit_kerja: "Direktorat Perlindungan Sosial Korban Bencana", pic_booking: "", keterangan: "" },
+      { id: "SK-004", awalan: "PLT-", nomor_urut: "4", kode_surat: "/MS/4/2026", nomor_lengkap: "PLT-4/MS/4/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-04-01", nama_pejabat: "Dody Sukmono", nip: "197202201996031001", jabatan_plt_plh: "Plt. Inspektur Jenderal", unit_kerja: "Inspektorat Jenderal", pic_booking: "", keterangan: "" },
+      { id: "SK-005", awalan: "PLH-", nomor_urut: "5", kode_surat: "/MS/4/2026", nomor_lengkap: "PLH-5/MS/4/2026", jenis_sk: "SK Plh", status: "Terbit", tanggal_sk: "2026-04-16", nama_pejabat: "Oon Suprihadiono", nip: "197705092005021001", jabatan_plt_plh: "Plh. Kepala Sentra Budi Luhur di Banjarbaru", unit_kerja: "Sentra Budi Luhur di Banjarbaru", pic_booking: "", keterangan: "" },
+      { id: "SK-006", awalan: "PLT-", nomor_urut: "6", kode_surat: "/MS/4/2026", nomor_lengkap: "PLT-6/MS/4/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-04-30", nama_pejabat: "Nurudin", nip: "198205192009021002", jabatan_plt_plh: "Plt. Kepala Sentra Perintis Bumi Segantang Lada di Tanjung Pinang", unit_kerja: "Sentra Perintis Bumi Segantang Lada di Tanjung Pinang", pic_booking: "", keterangan: "" },
+      { id: "SK-010", awalan: "PLT-", nomor_urut: "10", kode_surat: "/MS/5/2026", nomor_lengkap: "PLT-10/MS/5/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-05-29", nama_pejabat: "Hernowo", nip: "197808212006041003", jabatan_plt_plh: "Plt. Inspektur Bidang Rehabilitasi Sosial", unit_kerja: "Inspektorat Bidang Rehabilitasi Sosial", pic_booking: "", keterangan: "" },
+      { id: "SK-012", awalan: "PLT-", nomor_urut: "12", kode_surat: "/MS/6/2026", nomor_lengkap: "PLT-12/MS/6/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-06-19", nama_pejabat: "Iman Imaduddin Hamdan", nip: "197210232005021001", jabatan_plt_plh: "Plt. Kepala BBPPKS Banjarmasin", unit_kerja: "BBPPKS Banjarmasin", pic_booking: "", keterangan: "" },
+      { id: "SK-013", awalan: "PLT-", nomor_urut: "13", kode_surat: "/MS/6/2026", nomor_lengkap: "PLT-13/MS/6/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-06-19", nama_pejabat: "Neneng Rusmayanti", nip: "197901102005022001", jabatan_plt_plh: "Plt. Kepala BBPPKS Bandung", unit_kerja: "BBPPKS Bandung", pic_booking: "", keterangan: "" },
+      { id: "SK-017", awalan: "PLT-", nomor_urut: "17", kode_surat: "/MS/8/2026", nomor_lengkap: "PLT-17/MS/8/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-08-04", nama_pejabat: "Rabiah", nip: "197511262006042002", jabatan_plt_plh: "Plt. Sekretaris Direktorat Jenderal Rehabilitasi Sosial", unit_kerja: "Sekretariat Direktorat Jenderal Rehabilitasi Sosial", pic_booking: "", keterangan: "" },
+      { id: "SK-018", awalan: "PLT-", nomor_urut: "18", kode_surat: "/MS/9/2026", nomor_lengkap: "PLT-18/MS/9/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-09-03", nama_pejabat: "Afrizon Tanjung", nip: "197204161998031001", jabatan_plt_plh: "Plt. Kepala Pusat Pendidikan, Pelatihan, dan Pengembangan Profesi Kesejahteraan Sosial", unit_kerja: "Pusat Pendidikan, Pelatihan, dan Pengembangan Profesi Kesejahteraan Sosial", pic_booking: "", keterangan: "" },
+      { id: "SK-022", awalan: "PLT-", nomor_urut: "22", kode_surat: "/MS/9/2026", nomor_lengkap: "PLT-22/MS/9/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-09-03", nama_pejabat: "FITRIADI", nip: "197809092005021001", jabatan_plt_plh: "Plt. Kepala Bagian Umum", unit_kerja: "Sekretariat Direktorat Perlindungan dan Jaminan Sosial", pic_booking: "-", keterangan: "" },
+      { id: "SK-023", awalan: "PLT-", nomor_urut: "23", kode_surat: "/MS/9/2026", nomor_lengkap: "PLT-23/MS/9/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-09-17", nama_pejabat: "DARMANTO", nip: "197312262008011007", jabatan_plt_plh: "Plt. Kepala Sentra Antasena di Magelang", unit_kerja: "Sentra Antasena di Magelang", pic_booking: "-", keterangan: "" },
+      { id: "SK-024", awalan: "PLT-", nomor_urut: "24", kode_surat: "/MS/9/2026", nomor_lengkap: "PLT-24/MS/9/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-09-24", nama_pejabat: "IQBAL TAWAKKAL kepsek", nip: "198509192009021003", jabatan_plt_plh: "Plt. Kepala Sekolah Rakyat Kabupaten Pasuruan", unit_kerja: "Sekolah Rakyat Kabupaten Pasuruan", pic_booking: "-", keterangan: "" },
+      { id: "SK-026", awalan: "PLT-", nomor_urut: "26", kode_surat: "/MS/9/2026", nomor_lengkap: "PLT-26/MS/9/2026", jenis_sk: "SK Plt", status: "Dibooking", tanggal_sk: "2026-09-03", nama_pejabat: "Agus Elia", nip: "", jabatan_plt_plh: "", unit_kerja: "", pic_booking: "Toni", keterangan: "" },
+      { id: "SK-027", awalan: "PLT-", nomor_urut: "27", kode_surat: "/MS/10/2026", nomor_lengkap: "PLT-27/MS/10/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-10-01", nama_pejabat: "Tota Oceanna Zonneveld", nip: "197007021993032006", jabatan_plt_plh: "Plt. Sekretaris Direktorat Jenderal Rehabilitasi Sosial", unit_kerja: "Sekretariat Direktorat Jenderal Rehabilitasi Sosial", pic_booking: "Toni", keterangan: "" },
+      { id: "SK-028", awalan: "PLT-", nomor_urut: "28", kode_surat: "/MS/11/2026", nomor_lengkap: "PLT-28/MS/11/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-11-13", nama_pejabat: "Andri Kurniawan Amarullah", nip: "199107282012061001", jabatan_plt_plh: "Plt. Kepala Subbagian Tata Usaha", unit_kerja: "Biro Umum", pic_booking: "", keterangan: "SK Plt Kepala Subbagian Tata Usaha" },
+      { id: "SK-1794806872425", awalan: "PLT-", nomor_urut: "29", kode_surat: "/MS/11/2026", nomor_lengkap: "PLT-29/MS/11/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-11-04", nama_pejabat: "RABIAH, S.Si, M.Kesos", nip: "197511262006042002", jabatan_plt_plh: "Sekretaris Direktorat Jenderal Rehabilitasi Sosial", unit_kerja: "Sekretariat Direktorat Jenderal Rehabilitasi Sosial, Kementerian Sosial", pic_booking: "tony", keterangan: "Definitis Sekretaris Dayasos" },
+      { id: "SK-1795525754650", awalan: "PLT-", nomor_urut: "30", kode_surat: "/MS/10/2026", nomor_lengkap: "PLT-30/MS/10/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-10-30", nama_pejabat: "NURUDIN, S.K.M", nip: "198205192009021002", jabatan_plt_plh: "Kepala Sentra Perintis Bumi Segantang Lada di Tanjung Pinang", unit_kerja: "Sentra Perintis Bumi Segantang Lada di Tanjung Pinang", pic_booking: "toni", keterangan: "Plt Terakhir dan menjadi definitif" },
+      { id: "SK-1795526014808", awalan: "PLT-", nomor_urut: "32", kode_surat: "/MS/12/2026", nomor_lengkap: "PLT-32/MS/12/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-12-03", nama_pejabat: "FITRIADI, S.ST, M.A.P", nip: "197809092005021001", jabatan_plt_plh: "Plt. Kepala Bagia Umum", unit_kerja: "Sekretariat Direktorat Jenderal Perlindungan dan Jaminan Sosial, Kementerian Sosial", pic_booking: "Toni", keterangan: "Plt. Terakhir" },
+      { id: "SK-1795600617410", awalan: "PLT-", nomor_urut: "33", kode_surat: "/MS/12/2026", nomor_lengkap: "PLT-33/MS/12/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-12-03", nama_pejabat: "AFRIZON TANJUNG, A.KS, M.Si", nip: "197204161998031001", jabatan_plt_plh: "Kepala Pusat Pendidikan, Pelatihan, dan Pengembangan Profesi Kesejahteraan Sosial", unit_kerja: "Pusat Pendidikan, Pelatihan, dan Pengembangan Profesi Kesejahteraan Sosial, Kementerian Sosial", pic_booking: "Tony", keterangan: "Plt Terakhir" },
+      { id: "SK-1796193838531", awalan: "PLT-", nomor_urut: "34", kode_surat: "/MS/12/2026", nomor_lengkap: "PLT-34/MS/12/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-12-01", nama_pejabat: "Faisal", nip: "197611062005021001", jabatan_plt_plh: "Plt. Direktur Jenderal Perlindungan dan Jaminan Sosial", unit_kerja: "Direktorat Jenderal Perlindungan dan Jaminan Sosial", pic_booking: "Tony", keterangan: "telah Upload SIMPEG TTE" }
+    ];
 
-    // =========================================================================
-    // 2. INISIALISASI & SINKRONISASI DATA
-    // =========================================================================
-    document.addEventListener("DOMContentLoaded", () => {
-      const today = new Date();
-      document.getElementById("printDate").textContent = today.toLocaleDateString("id-ID", {
-        day: "2-digit", month: "long", year: "numeric"
-      });
+    let dataSk = [];
+    let detailPltMap = {};
+    let unlockedSkIds = new Set(); // Menyimpan ID SK Terbit yang sengaja dibuka kuncinya
+    let importedRecords = [];
+    let selectedIndex = -1;
 
-      updateConnectionUI();
-
-      if (apiUrl) {
-        syncFromServer();
-      } else {
-        const saved = localStorage.getItem(STORAGE_KEY_DATA);
-        if (saved) {
-          try {
-            records = JSON.parse(saved);
-          } catch (e) {
-            records = [...INITIAL_DATA];
-          }
-        } else {
-          records = [...INITIAL_DATA];
-          localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(records));
-        }
-        refreshAll();
-      }
-    });
-
-    function updateConnectionUI() {
-      const dot = document.getElementById("connectionDot");
-      const text = document.getElementById("connectionText");
-      if (apiUrl) {
-        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
-        text.textContent = "Terhubung Google Sheets";
-      } else {
-        dot.className = "w-2 h-2 rounded-full bg-amber-400";
-        text.textContent = "Mode Lokal (Belum Link Sheets)";
-      }
+    function esc(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    async function syncFromServer() {
-      if (!apiUrl) {
-        refreshAll();
-        showToast("Menggunakan data lokal browser.", "info");
+    function isTrueFlag(val) {
+      return ["YA", "YES", "Y", "1", "TRUE", "V", "X"].includes(String(val || "").trim().toUpperCase());
+    }
+
+    function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+
+    function addDays(d, days) {
+      const copy = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      copy.setDate(copy.getDate() + days);
+      return copy;
+    }
+
+    function formatDateIndo(d) {
+      if (!(d instanceof Date) || isNaN(d.getTime())) return "";
+      return `${d.getDate()} ${BULAN_NAMA[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function parseAnyDate(str) {
+      if (!str) return null;
+      const clean = String(str).trim();
+      const mIndo = clean.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+      if (mIndo) {
+        const month = BULAN_ID[mIndo[2].toLowerCase()];
+        if (month !== undefined) return new Date(parseInt(mIndo[3], 10), month, parseInt(mIndo[1], 10));
+      }
+      const mIso = clean.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+      if (mIso) return new Date(parseInt(mIso[1], 10), parseInt(mIso[2], 10) - 1, parseInt(mIso[3], 10));
+      const mSlash = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (mSlash) return new Date(parseInt(mSlash[3], 10), parseInt(mSlash[2], 10) - 1, parseInt(mSlash[1], 10));
+      const fb = new Date(clean);
+      return isNaN(fb.getTime()) ? null : startOfDay(fb);
+    }
+
+    function getChainKey(row) {
+      const nip = String(row.nip || "").trim();
+      const nama = String(row.nama_pejabat || "").trim().toLowerCase().split(",")[0].trim();
+      const jabRaw = String(row.jabatan_plt_plh || row.unit_kerja || "").toLowerCase();
+      const jabNorm = jabRaw.replace(/\b(plt\.?|plh\.?|kepala|sekretaris|direktur|inspektur)\b/g, " ").replace(/[,]/g, " ").replace(/\s+/g, " ").trim();
+      return `${nip || nama}::${jabNorm || jabRaw.trim()}`;
+    }
+
+    function hasFinishedNote(ketStr) {
+      const k = String(ketStr || "").toLowerCase();
+      return k.includes("definitif") || k.includes("definitis") || k.includes("plt terakhir") || k.includes("plt. terakhir") || k.includes("selesai") || k.includes("berakhir");
+    }
+
+    function buildEnrichedMonitoringList() {
+      // SK Plt berstatus Terbit atau Proses ikut terpantau
+      const pltMon = dataSk.filter((r) => r.jenis_sk === "SK Plt" && (r.status === "Terbit" || r.status === "Proses"));
+      const groups = {};
+      pltMon.forEach((r) => {
+        const key = getChainKey(r);
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(r);
+      });
+
+      const enriched = [];
+      Object.values(groups).forEach((arr) => {
+        arr.sort((a, b) => {
+          const da = parseAnyDate(a.tanggal_sk);
+          const db = parseAnyDate(b.tanggal_sk);
+          const ta = da ? da.getTime() : 0;
+          const tb = db ? db.getTime() : 0;
+          if (ta !== tb) return ta - tb;
+          return (parseInt(a.nomor_urut, 10) || 0) - (parseInt(b.nomor_urut, 10) || 0);
+        });
+
+        const totalPeriode = arr.length;
+        const chainNumbers = arr.map((x) => x.nomor_lengkap);
+
+        arr.forEach((r, idx) => {
+          const periodeKe = idx + 1;
+          const isLatest = idx === totalPeriode - 1;
+          const nextSk = !isLatest ? arr[idx + 1] : null;
+          const startDate = parseAnyDate(r.tanggal_sk);
+          const day90 = startDate ? addDays(startDate, TENURE_DAYS - 1) : null;
+          const today = startOfDay(new Date());
+          const remainingDays = day90 ? Math.round((startOfDay(day90).getTime() - today.getTime()) / (1000 * 60 * 60 * 24)) : null;
+
+          let statusKey = "AKTIF";
+          let statusLabel = remainingDays !== null ? `Aktif (Sisa ${remainingDays} Hari)` : "Aktif";
+          if (r.status === "Proses") statusLabel += " [Proses]";
+
+          if (!isLatest) {
+            statusKey = "DIPERPANJANG";
+            statusLabel = nextSk ? `Diperpanjang → ${nextSk.nomor_lengkap}` : "Diperpanjang";
+          } else if (hasFinishedNote(r.keterangan) || (remainingDays !== null && remainingDays < 0)) {
+            statusKey = "SELESAI";
+            statusLabel = remainingDays !== null && remainingDays < 0 ? `Selesai (Lewat ${Math.abs(remainingDays)} Hari)` : "Selesai / Definitif";
+          } else if (remainingDays !== null && remainingDays <= WARN_DAYS) {
+            statusKey = "WARN";
+            statusLabel = remainingDays === 0 ? "Hari ke-90 (Hari Terakhir)" : `Sisa ${remainingDays} Hari (≤ 15 Hari)`;
+          }
+
+          enriched.push({
+            ...r, periodeKe, totalPeriode, isLatest,
+            chainSummary: chainNumbers.join(" → "),
+            startDateObj: startDate,
+            dueDateText: day90 ? formatDateIndo(day90) : "-",
+            remainingDays, statusKey, statusLabel
+          });
+        });
+      });
+
+      enriched.sort((a, b) => (parseInt(b.nomor_urut, 10) || 0) - (parseInt(a.nomor_urut, 10) || 0));
+      return enriched;
+    }
+
+    function getGasUrl() {
+      return (localStorage.getItem(KEY_GAS_URL) || "").trim();
+    }
+
+    function saveGasUrl() {
+      const val = document.getElementById("gasUrlInput").value.trim();
+      localStorage.setItem(KEY_GAS_URL, val);
+      syncFromCloud();
+    }
+
+    async function syncFromCloud() {
+      const url = getGasUrl();
+      document.getElementById("gasUrlInput").value = url;
+      if (!url) {
+        loadLocalState();
+        document.getElementById("connStatusText").textContent = "Mode Lokal (Browser)";
+        renderAll();
         return;
       }
-      const icon = document.getElementById("refreshIcon");
-      icon.classList.add("animate-spin");
+      document.getElementById("connStatusText").textContent = "Menghubungkan ke Google Sheets...";
       try {
-        const res = await fetch(apiUrl);
+        const res = await fetch(url + "?action=getAll");
         const json = await res.json();
-        if (json.status === "success" && Array.isArray(json.data)) {
-          records = json.data;
-          localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(records));
-          refreshAll();
-          showToast("Data berhasil disinkronkan dari Google Sheets.", "success");
+        if (json.ok) {
+          dataSk = json.data_sk || [];
+          detailPltMap = {};
+          (json.detail_plt || []).forEach((d) => {
+            detailPltMap[d.nomor_lengkap] = {
+              ttl: d.ttl,
+              pangkat_gol: d.pangkat_gol,
+              jabatan_definitif: d.jabatan_definitif,
+              jabatan_plt: d.jabatan_plt,
+              dasar_komnas: isTrueFlag(d.dasar_komnas),
+              dasar_bbppks: isTrueFlag(d.dasar_bbppks),
+              dasar_rehsos: isTrueFlag(d.dasar_rehsos),
+              dasar_poltek: isTrueFlag(d.dasar_poltek)
+            };
+          });
+          saveLocalState();
+          document.getElementById("connStatusText").textContent = "Terhubung ke Google Sheets (Data_SK)";
+          renderAll();
         } else {
-          throw new Error(json.message || "Gagal memuat data");
+          throw new Error(json.error || "Gagal memuat");
         }
       } catch (err) {
-        console.error(err);
-        const cached = localStorage.getItem(STORAGE_KEY_DATA);
-        records = cached ? JSON.parse(cached) : [...INITIAL_DATA];
-        refreshAll();
-        showToast("Gagal terhubung ke Apps Script, menampilkan cache lokal.", "error");
-      } finally {
-        icon.classList.remove("animate-spin");
+        loadLocalState();
+        document.getElementById("connStatusText").textContent = "Gagal koneksi, memakai cache lokal (" + err.message + ")";
+        renderAll();
       }
     }
 
-    async function sendToServer(payload) {
-      if (!apiUrl) return { status: "local" };
-      const res = await fetch(apiUrl, {
+    async function postToGas(bodyObj) {
+      const url = getGasUrl();
+      if (!url) return null;
+      const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(bodyObj)
       });
-      return await res.json();
+      return res.json();
     }
 
-    // =========================================================================
-    // 3. KALKULASI NOMOR URUT BERIKUTNYA & STATISTIK
-    // =========================================================================
-    function getNextSequenceNumber() {
-      if (!records.length) return "1";
-      let maxNum = 0;
-      records.forEach(r => {
-        const raw = String(r.nomor_urut || "").trim();
-        const base = parseInt(raw.split(".")[0], 10);
-        if (!isNaN(base) && base > maxNum) maxNum = base;
-      });
-      return String(maxNum + 1);
+    function loadLocalState() {
+      try {
+        const sSk = localStorage.getItem(KEY_SK);
+        dataSk = sSk ? JSON.parse(sSk) : [...SEED_DATA_SK];
+      } catch (e) { dataSk = [...SEED_DATA_SK]; }
+
+      try {
+        const sDet = localStorage.getItem(KEY_DETAIL);
+        detailPltMap = sDet ? JSON.parse(sDet) : {
+          "PLT-34/MS/12/2026": {
+            ttl: "Bandrong, 6 November 1976",
+            pangkat_gol: "Pembina Utama Muda (IV/c)",
+            jabatan_definitif: "Direktur Perlindungan Sosial Non Kebencanaan, Direktorat Jenderal Perlindungan dan Jaminan Sosial, Kementerian Sosial",
+            jabatan_plt: "Direktur Jenderal Perlindungan dan Jaminan Sosial, Kementerian Sosial",
+            dasar_komnas: false, dasar_bbppks: false, dasar_rehsos: false, dasar_poltek: false
+          }
+        };
+      } catch (e) { detailPltMap = {}; }
     }
 
-    function getDefaultKodeSurat(dateStr) {
-      const d = dateStr ? new Date(dateStr) : new Date();
-      const month = isNaN(d.getMonth()) ? (new Date().getMonth() + 1) : (d.getMonth() + 1);
-      const year = isNaN(d.getFullYear()) ? new Date().getFullYear() : d.getFullYear();
-      return `/MS/${month}/${year}`;
+    function saveLocalState() {
+      localStorage.setItem(KEY_SK, JSON.stringify(dataSk));
+      localStorage.setItem(KEY_DETAIL, JSON.stringify(detailPltMap));
     }
 
-    function refreshAll() {
-      // Sort records ascending by numeric nomor_urut
-      records.sort((a, b) => {
-        const na = parseFloat(String(a.nomor_urut || "0")) || 0;
-        const nb = parseFloat(String(b.nomor_urut || "0")) || 0;
-        return na - nb;
+    function switchTab(tabName) {
+      document.body.classList.remove("print-monitoring");
+      ["penomoran", "generator", "monitoring"].forEach((t) => {
+        document.getElementById("tab-" + t).classList.toggle("active", t === tabName);
+        document.getElementById("btnTab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tabName);
       });
+      if (tabName === "generator") { populateAgendaDropdown(); renderSingleDoc(); }
+      else if (tabName === "monitoring") { renderMonitoring(); }
+    }
 
-      const nextNum = getNextSequenceNumber();
-      const defaultKode = getDefaultKodeSurat();
-      document.getElementById("statNextNum").textContent = nextNum;
-      document.getElementById("statNextPreview").textContent = `PLT-${nextNum}${defaultKode}`;
+    function toggleRedHighlight() {
+      document.body.classList.toggle("hide-red");
+      document.getElementById("btnToggleRed").textContent = document.body.classList.contains("hide-red") ? "Mode Warna Merah: MATI" : "Mode Warna Merah: AKTIF";
+    }
 
-      const total = records.length;
-      const pltCount = records.filter(r => r.jenis_sk === "SK Plt").length;
-      const plhCount = records.filter(r => r.jenis_sk === "SK Plh").length;
-      const terbitCount = records.filter(r => r.status === "Terbit").length;
-      const bookedItems = records.filter(r => r.status === "Dibooking");
+    function getNextUrut() {
+      let maxN = 0;
+      dataSk.forEach((r) => {
+        const n = parseInt(String(r.nomor_urut || "0"), 10);
+        if (!isNaN(n) && n > maxN) maxN = n;
+      });
+      return String(maxN + 1);
+    }
 
-      document.getElementById("statTotal").textContent = total;
-      document.getElementById("statPlt").textContent = pltCount;
-      document.getElementById("statPlh").textContent = plhCount;
-      document.getElementById("statTerbit").textContent = terbitCount;
-      document.getElementById("statBooking").textContent = bookedItems.length;
-
-      const banner = document.getElementById("bookingBanner");
-      if (bookedItems.length > 0) {
-        const nums = bookedItems.map(b => b.nomor_lengkap || `No. ${b.nomor_urut}`).join(", ");
-        document.getElementById("statBookingList").textContent = nums;
-        document.getElementById("bookingBannerText").textContent = `Nomor berikut masih berstatus Dibooking: ${nums}.`;
-        banner.classList.remove("hidden");
+    function toggleRowLock(id) {
+      const item = dataSk.find((x) => x.id === id);
+      if (!item) return;
+      if (unlockedSkIds.has(id)) {
+        unlockedSkIds.delete(id);
       } else {
-        document.getElementById("statBookingList").textContent = "Tidak ada";
-        banner.classList.add("hidden");
+        const ok = confirm(`Nomor ${item.nomor_lengkap} berstatus TERBIT dan terkunci.\nBuka kunci agar bisa di-edit?`);
+        if (!ok) return;
+        unlockedSkIds.add(id);
       }
-
-      renderTable();
+      renderPenomoran();
     }
 
-    // =========================================================================
-    // 4. RENDER TABEL & FILTER
-    // =========================================================================
-    function renderTable() {
-      const query = document.getElementById("searchInput").value.toLowerCase().trim();
-      const jenisFilter = document.getElementById("filterJenis").value;
-      const statusFilter = document.getElementById("filterStatus").value;
+    function renderPenomoran() {
+      const nextN = getNextUrut();
+      document.getElementById("statNextNum").textContent = nextN;
+      document.getElementById("statNextPreview").textContent = `PLT-${nextN}/MS/12/2026`;
 
-      const filtered = records.filter(r => {
-        if (jenisFilter !== "ALL" && r.jenis_sk !== jenisFilter) return false;
-        if (statusFilter !== "ALL" && r.status !== statusFilter) return false;
-        if (!query) return true;
-        const hay = [
-          r.nomor_urut, r.nomor_lengkap, r.jenis_sk, r.status,
-          r.nama_pejabat, r.nip, r.jabatan_plt_plh, r.unit_kerja,
-          r.pic_booking, r.keterangan
-        ].join(" ").toLowerCase();
-        return hay.includes(query);
+      const pltCnt = dataSk.filter((r) => r.jenis_sk === "SK Plt").length;
+      const plhCnt = dataSk.filter((r) => r.jenis_sk === "SK Plh").length;
+      const bookedList = dataSk.filter((r) => r.status === "Dibooking");
+      const prosesCnt = dataSk.filter((r) => r.status === "Proses").length;
+      const terbitCnt = dataSk.filter((r) => r.status === "Terbit").length;
+
+      document.getElementById("statTotal").textContent = dataSk.length;
+      document.getElementById("statPltPlh").textContent = `${pltCnt} / ${plhCnt}`;
+      document.getElementById("statBooking").textContent = bookedList.length;
+      document.getElementById("statBookingList").textContent = bookedList.length ? bookedList.map((b) => b.nomor_lengkap).join(", ") : "Tidak ada";
+      document.getElementById("statProses").textContent = prosesCnt;
+      document.getElementById("statTerbit").textContent = terbitCnt;
+
+      const q = (document.getElementById("searchPenomoran").value || "").toLowerCase().trim();
+      const fJenis = document.getElementById("filterJenisSk").value;
+      const fStatus = document.getElementById("filterStatusSk").value;
+
+      const filtered = [...dataSk].reverse().filter((r) => {
+        if (fJenis !== "ALL" && r.jenis_sk !== fJenis) return false;
+        if (fStatus !== "ALL" && r.status !== fStatus) return false;
+        if (!q) return true;
+        return `${r.nomor_lengkap} ${r.nama_pejabat} ${r.nip} ${r.jabatan_plt_plh} ${r.unit_kerja} ${r.pic_booking} ${r.keterangan}`.toLowerCase().includes(q);
       });
 
-      const tbody = document.getElementById("tableBody");
-      const emptyState = document.getElementById("emptyState");
+      document.getElementById("penomoranBody").innerHTML = filtered.map((r, idx) => {
+        let badgeCls = "badge-warn";
+        if (r.status === "Terbit") badgeCls = "badge-ok";
+        else if (r.status === "Proses") badgeCls = "badge-proc";
 
-      if (!filtered.length) {
-        tbody.innerHTML = "";
-        emptyState.classList.remove("hidden");
-        return;
-      }
-      emptyState.classList.add("hidden");
+        const isTerbit = r.status === "Terbit";
+        const isUnlocked = unlockedSkIds.has(r.id);
+        const isLocked = isTerbit && !isUnlocked;
 
-      // Show newest/highest numbers at top for easier operational access
-      const displayRows = [...filtered].reverse();
-
-      tbody.innerHTML = displayRows.map(r => {
-        const isBooked = r.status === "Dibooking";
-        const badgeStatus = isBooked
-          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300">Dibooking</span>`
-          : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">Terbit</span>`;
-
-        const badgeJenis = r.jenis_sk === "SK Plh"
-          ? `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-cyan-50 text-cyan-800 border border-cyan-200">SK Plh</span>`
-          : `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">SK Plt</span>`;
-
-        const rowBg = isBooked ? "bg-amber-50/40 hover:bg-amber-50/80" : "hover:bg-slate-50";
+        let aksiHtml = "";
+        if (isLocked) {
+          aksiHtml = `
+            <button type="button" class="btn-mini lock-btn" title="Klik untuk membuka kunci edit" onclick="toggleRowLock('${esc(r.id)}')">🔒 Terkunci</button>
+            <button type="button" class="btn-mini" onclick="sendSkToGenerator('${esc(r.id)}')">Buat Surat</button>
+          `;
+        } else if (isTerbit && isUnlocked) {
+          aksiHtml = `
+            <button type="button" class="btn-mini unlock-btn" title="Klik untuk mengunci kembali" onclick="toggleRowLock('${esc(r.id)}')">🔓 Kunci</button>
+            <button type="button" class="btn-mini primary" onclick="openSkModal('edit', '${esc(r.id)}')">Edit</button>
+            <button type="button" class="btn-mini" onclick="sendSkToGenerator('${esc(r.id)}')">Buat Surat</button>
+          `;
+        } else {
+          aksiHtml = `
+            <button type="button" class="btn-mini" onclick="openSkModal('edit', '${esc(r.id)}')">Edit</button>
+            <button type="button" class="btn-mini" onclick="sendSkToGenerator('${esc(r.id)}')">Buat Surat</button>
+          `;
+        }
 
         return `
-          <tr class="${rowBg} transition">
-            <td class="py-3 px-3.5 text-center font-mono-code font-bold text-slate-700">${escapeHtml(r.nomor_urut)}</td>
-            <td class="py-3 px-3.5">
-              <div class="flex items-center gap-2">
-                <span class="font-mono-code font-bold text-blue-950 text-xs sm:text-sm">${escapeHtml(r.nomor_lengkap)}</span>
-                <button onclick="copyNomor('${escapeHtml(r.nomor_lengkap)}')" title="Salin Nomor SK" class="text-slate-400 hover:text-blue-700 p-1 rounded no-print cursor-pointer">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                </button>
-              </div>
-            </td>
-            <td class="py-3 px-3.5 text-center">${badgeJenis}</td>
-            <td class="py-3 px-3.5 text-center">${badgeStatus}</td>
-            <td class="py-3 px-3.5 text-xs text-slate-600 font-mono-code">${escapeHtml(r.tanggal_sk || "-")}</td>
-            <td class="py-3 px-3.5">
-              ${r.nama_pejabat
-                ? `<div class="font-semibold text-slate-900">${escapeHtml(r.nama_pejabat)}</div>
-                   <div class="text-xs font-mono-code text-slate-500">${escapeHtml(r.nip || "-")}</div>`
-                : `<span class="text-xs italic text-slate-400">Belum diisi</span>`
-              }
-            </td>
-            <td class="py-3 px-3.5">
-              <div class="text-slate-800 font-medium text-xs sm:text-sm">${escapeHtml(r.jabatan_plt_plh || "-")}</div>
-              <div class="text-xs text-slate-500">${escapeHtml(r.unit_kerja || "")}</div>
-            </td>
-            <td class="py-3 px-3.5">
-              ${r.pic_booking ? `<div class="text-xs font-semibold text-slate-700">PIC: ${escapeHtml(r.pic_booking)}</div>` : ""}
-              <div class="text-xs text-slate-500 line-clamp-2">${escapeHtml(r.keterangan || "-")}</div>
-            </td>
-            <td class="py-3 px-3.5 text-right no-print">
-              <div class="inline-flex items-center gap-1">
-                ${isBooked
-                  ? `<button onclick="openModal('complete', '${escapeHtml(r.id)}')" class="px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer" title="Lengkapi & Terbitkan SK">Terbitkan</button>`
-                  : `<button onclick="openModal('edit', '${escapeHtml(r.id)}')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium cursor-pointer">Edit</button>`
-                }
-                <button onclick="deleteRecord('${escapeHtml(r.id)}')" class="p-1.5 rounded-md text-slate-400 hover:text-red-600 hover:bg-red-50 cursor-pointer" title="Hapus">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                </button>
-              </div>
-            </td>
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${esc(r.nomor_lengkap)}</strong></td>
+            <td>${esc(r.jenis_sk)}</td>
+            <td><span class="badge-status ${badgeCls}">${esc(r.status)}</span></td>
+            <td>${esc(r.tanggal_sk)}</td>
+            <td><div><strong>${esc(r.nama_pejabat || "(Belum diisi)")}</strong></div><div style="font-size:11px; color:#94a3b8;">${esc(r.nip || "-")}</div></td>
+            <td><div>${esc(r.jabatan_plt_plh || "-")}</div><div style="font-size:11px; color:#94a3b8;">${esc(r.unit_kerja || "")}</div></td>
+            <td>${r.pic_booking ? `<div style="font-size:11px;"><strong>PIC:</strong> ${esc(r.pic_booking)}</div>` : ""}<div style="font-size:11px; color:#94a3b8;">${esc(r.keterangan || "-")}</div></td>
+            <td style="white-space:nowrap;">${aksiHtml}</td>
           </tr>
         `;
       }).join("");
     }
 
-    function filterByStatus(status) {
-      document.getElementById("filterStatus").value = status;
-      renderTable();
-    }
-
-    function resetFilters() {
-      document.getElementById("searchInput").value = "";
-      document.getElementById("filterJenis").value = "ALL";
-      document.getElementById("filterStatus").value = "ALL";
-      renderTable();
-    }
-
-    // =========================================================================
-    // 5. MODAL TAMBAH / BOOKING / EDIT
-    // =========================================================================
-    function openModal(mode, id = null) {
-      const modal = document.getElementById("skModal");
-      const todayISO = new Date().toISOString().slice(0, 10);
-
-      if (mode === "create") {
-        document.getElementById("modalTitle").textContent = "Tambah / Booking Nomor SK Baru";
-        document.getElementById("editId").value = "";
-        document.getElementById("formJenis").value = "SK Plt";
-        document.getElementById("formTanggal").value = todayISO;
-        document.getElementById("formAwalan").value = "PLT-";
-        document.getElementById("formNomorUrut").value = getNextSequenceNumber();
-        document.getElementById("formKodeSurat").value = getDefaultKodeSurat(todayISO);
-        document.getElementById("formNamaPejabat").value = "";
-        document.getElementById("formNip").value = "";
-        document.getElementById("formJabatan").value = "";
-        document.getElementById("formUnitKerja").value = "";
-        document.getElementById("formPic").value = "";
-        document.getElementById("formKeterangan").value = "";
-        setFormStatus("Terbit");
-      } else {
-        const item = records.find(x => String(x.id) === String(id));
+    function openSkModal(mode, id = null) {
+      if (mode === "edit") {
+        const item = dataSk.find((x) => x.id === id);
         if (!item) return;
-        document.getElementById("modalTitle").textContent = mode === "complete"
-          ? `Lengkapi & Terbitkan Nomor ${item.nomor_lengkap}`
-          : `Edit Data Nomor ${item.nomor_lengkap}`;
-        document.getElementById("editId").value = item.id;
-        document.getElementById("formJenis").value = item.jenis_sk || "SK Plt";
-        document.getElementById("formTanggal").value = item.tanggal_sk || todayISO;
-        document.getElementById("formAwalan").value = item.awalan || (item.jenis_sk === "SK Plh" ? "PLH-" : "PLT-");
-        document.getElementById("formNomorUrut").value = item.nomor_urut || "";
-        document.getElementById("formKodeSurat").value = item.kode_surat || getDefaultKodeSurat(todayISO);
-        document.getElementById("formNamaPejabat").value = item.nama_pejabat || "";
-        document.getElementById("formNip").value = item.nip || "";
-        document.getElementById("formJabatan").value = item.jabatan_plt_plh || "";
-        document.getElementById("formUnitKerja").value = item.unit_kerja || "";
-        document.getElementById("formPic").value = item.pic_booking || "";
-        document.getElementById("formKeterangan").value = item.keterangan || "";
-        setFormStatus(mode === "complete" ? "Terbit" : (item.status || "Terbit"));
-      }
-
-      updateNumberPreview();
-      modal.classList.remove("hidden");
-    }
-
-    function closeModal() {
-      document.getElementById("skModal").classList.add("hidden");
-    }
-
-    function setFormStatus(status) {
-      document.getElementById("formStatus").value = status;
-      const btnT = document.getElementById("btnModeTerbit");
-      const btnB = document.getElementById("btnModeBooking");
-      const btnSubmit = document.getElementById("btnSubmitForm");
-      const reqPejabat = document.getElementById("reqPejabat");
-      const reqPic = document.getElementById("reqPic");
-
-      if (status === "Terbit") {
-        btnT.className = "py-2 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer bg-emerald-600 text-white shadow-xs";
-        btnB.className = "py-2 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer text-slate-600 hover:text-slate-900";
-        btnSubmit.textContent = "Simpan & Terbitkan SK";
-        btnSubmit.className = "px-5 py-2 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-sm transition cursor-pointer";
-        reqPejabat.classList.remove("hidden");
-        reqPic.classList.add("hidden");
+        if (item.status === "Terbit" && !unlockedSkIds.has(id)) {
+          alert("Data SK berstatus Terbit masih terkunci. Klik tombol 🔒 Terkunci terlebih dahulu untuk membuka kunci.");
+          return;
+        }
+        document.getElementById("skModalTitle").textContent = "Edit Agenda SK: " + item.nomor_lengkap;
+        document.getElementById("skEditId").value = item.id;
+        document.getElementById("skJenis").value = item.jenis_sk || "SK Plt";
+        document.getElementById("skStatus").value = item.status || "Dibooking";
+        document.getElementById("skUrut").value = item.nomor_urut || "";
+        document.getElementById("skKode").value = item.kode_surat || "/MS/12/2026";
+        document.getElementById("skTanggal").value = item.tanggal_sk || "";
+        document.getElementById("skPic").value = item.pic_booking || "";
+        document.getElementById("skNama").value = item.nama_pejabat || "";
+        document.getElementById("skNip").value = item.nip || "";
+        document.getElementById("skJabatan").value = item.jabatan_plt_plh || "";
+        document.getElementById("skUnit").value = item.unit_kerja || "";
+        document.getElementById("skKet").value = item.keterangan || "";
       } else {
-        btnB.className = "py-2 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer bg-amber-500 text-slate-950 shadow-xs";
-        btnT.className = "py-2 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer text-slate-600 hover:text-slate-900";
-        btnSubmit.textContent = "Booking Nomor Ini";
-        btnSubmit.className = "px-5 py-2 text-sm font-semibold text-slate-950 bg-amber-400 hover:bg-amber-300 rounded-lg shadow-sm transition cursor-pointer";
-        reqPejabat.classList.add("hidden");
-        reqPic.classList.remove("hidden");
+        document.getElementById("skModalTitle").textContent = "Tambah / Booking Nomor SK Baru";
+        document.getElementById("skEditId").value = "";
+        document.getElementById("skJenis").value = "SK Plt";
+        document.getElementById("skStatus").value = "Dibooking";
+        document.getElementById("skUrut").value = getNextUrut();
+        document.getElementById("skKode").value = "/MS/12/2026";
+        document.getElementById("skTanggal").value = new Date().toISOString().slice(0, 10);
+        document.getElementById("skPic").value = "Toni";
+        document.getElementById("skNama").value = "";
+        document.getElementById("skNip").value = "";
+        document.getElementById("skJabatan").value = "";
+        document.getElementById("skUnit").value = "";
+        document.getElementById("skKet").value = "";
       }
+      document.getElementById("skModal").classList.add("show");
     }
 
-    function onJenisChange() {
-      const jenis = document.getElementById("formJenis").value;
-      const awalanInput = document.getElementById("formAwalan");
-      if (jenis === "SK Plh" && (awalanInput.value === "PLT-" || !awalanInput.value)) {
-        awalanInput.value = "PLH-";
-      } else if (jenis === "SK Plt" && (awalanInput.value === "PLH-" || !awalanInput.value)) {
-        awalanInput.value = "PLT-";
-      }
-      updateNumberPreview();
-    }
+    function closeSkModal() { document.getElementById("skModal").classList.remove("show"); }
 
-    function onDateChange() {
-      const dateVal = document.getElementById("formTanggal").value;
-      const kodeInput = document.getElementById("formKodeSurat");
-      if (/^\/MS\/\d{1,2}\/\d{4}$/.test(kodeInput.value.trim())) {
-        kodeInput.value = getDefaultKodeSurat(dateVal);
-        updateNumberPreview();
-      }
-    }
-
-    function applyKodeTemplate(tpl) {
-      document.getElementById("formKodeSurat").value = tpl;
-      updateNumberPreview();
-    }
-
-    function updateNumberPreview() {
-      const awalan = document.getElementById("formAwalan").value.trim();
-      const urut = document.getElementById("formNomorUrut").value.trim();
-      const kode = document.getElementById("formKodeSurat").value.trim();
-      const full = `${awalan}${urut}${kode}`;
-      document.getElementById("previewNomorLengkap").textContent = full || "-";
-
-      const editId = document.getElementById("editId").value;
-      const isDup = records.some(r => String(r.id) !== String(editId) && String(r.nomor_urut).trim() === urut);
-      const warn = document.getElementById("dupWarning");
-      if (isDup && urut !== "") {
-        warn.classList.remove("hidden");
-      } else {
-        warn.classList.add("hidden");
-      }
-    }
-
-    async function handleFormSubmit(e) {
+    async function saveSkModal(e) {
       e.preventDefault();
-      const editId = document.getElementById("editId").value;
-      const status = document.getElementById("formStatus").value;
-      const awalan = document.getElementById("formAwalan").value.trim();
-      const nomor_urut = document.getElementById("formNomorUrut").value.trim();
-      const kode_surat = document.getElementById("formKodeSurat").value.trim();
-      const nomor_lengkap = `${awalan}${nomor_urut}${kode_surat}`;
-      const nama_pejabat = document.getElementById("formNamaPejabat").value.trim();
-      const pic_booking = document.getElementById("formPic").value.trim();
+      const editId = document.getElementById("skEditId").value;
+      const jenis = document.getElementById("skJenis").value;
+      const awalan = jenis === "SK Plh" ? "PLH-" : "PLT-";
+      const urut = document.getElementById("skUrut").value.trim();
+      const kode = document.getElementById("skKode").value.trim();
+      const statusBaru = document.getElementById("skStatus").value;
+      const finalId = editId || ("SK-" + Date.now());
 
-      if (!nomor_urut) {
-        showToast("Nomor urut wajib diisi!", "error");
-        return;
-      }
-
-      const isDup = records.some(r => String(r.id) !== String(editId) && String(r.nomor_urut).trim() === nomor_urut);
-      if (isDup) {
-        showToast(`Nomor urut ${nomor_urut} sudah terdaftar! Gunakan nomor lain atau sisipan (misal ${nomor_urut}.1).`, "error");
-        return;
-      }
-
-      if (status === "Terbit" && !nama_pejabat) {
-        showToast("Nama pejabat wajib diisi untuk SK yang langsung diterbitkan.", "error");
-        return;
-      }
-      if (status === "Dibooking" && !pic_booking) {
-        showToast("Isi Nama Pembooking / PIC agar jelas siapa yang memesan nomor.", "error");
-        return;
-      }
-
-      const payloadData = {
-        id: editId || ("SK-" + Date.now()),
-        awalan,
-        nomor_urut,
-        kode_surat,
-        nomor_lengkap,
-        jenis_sk: document.getElementById("formJenis").value,
-        status,
-        tanggal_sk: document.getElementById("formTanggal").value,
-        nama_pejabat,
-        nip: document.getElementById("formNip").value.trim(),
-        jabatan_plt_plh: document.getElementById("formJabatan").value.trim(),
-        unit_kerja: document.getElementById("formUnitKerja").value.trim(),
-        pic_booking,
-        keterangan: document.getElementById("formKeterangan").value.trim(),
-        updated_at: new Date().toISOString()
+      const obj = {
+        id: finalId,
+        awalan, nomor_urut: urut, kode_surat: kode, nomor_lengkap: `${awalan}${urut}${kode}`,
+        jenis_sk: jenis, status: statusBaru,
+        tanggal_sk: document.getElementById("skTanggal").value,
+        nama_pejabat: document.getElementById("skNama").value.trim(),
+        nip: document.getElementById("skNip").value.trim(),
+        jabatan_plt_plh: document.getElementById("skJabatan").value.trim(),
+        unit_kerja: document.getElementById("skUnit").value.trim(),
+        pic_booking: document.getElementById("skPic").value.trim(),
+        keterangan: document.getElementById("skKet").value.trim()
       };
 
-      const btn = document.getElementById("btnSubmitForm");
-      btn.disabled = true;
-      btn.classList.add("opacity-60");
+      if (editId) {
+        const idx = dataSk.findIndex((x) => x.id === editId);
+        if (idx !== -1) dataSk[idx] = obj;
+      } else {
+        dataSk.push(obj);
+      }
 
-      try {
-        if (apiUrl) {
-          const res = await sendToServer({
-            action: editId ? "update" : "create",
-            data: payloadData
-          });
-          if (res.status !== "success") {
-            showToast(res.message || "Gagal menyimpan ke Google Sheets", "error");
-            return;
-          }
+      // Kunci kembali otomatis setelah disimpan jika statusnya Terbit
+      if (statusBaru === "Terbit") {
+        unlockedSkIds.delete(finalId);
+      }
+
+      saveLocalState();
+      closeSkModal();
+      renderAll();
+
+      if (getGasUrl()) {
+        try {
+          await postToGas({ action: "saveSk", payload: obj });
+          document.getElementById("connStatusText").textContent = "Tersimpan ke Google Sheets";
+        } catch (err) {
+          document.getElementById("connStatusText").textContent = "Tersimpan lokal (gagal sinkron GAS)";
         }
-
-        if (editId) {
-          const idx = records.findIndex(r => String(r.id) === String(editId));
-          if (idx !== -1) records[idx] = payloadData;
-        } else {
-          records.push(payloadData);
-        }
-
-        localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(records));
-        closeModal();
-        refreshAll();
-        showToast(
-          status === "Dibooking"
-            ? `Nomor ${nomor_lengkap} berhasil dibooking!`
-            : `Nomor ${nomor_lengkap} berhasil disimpan!`,
-          "success"
-        );
-      } catch (err) {
-        console.error(err);
-        showToast("Terjadi kesalahan koneksi saat menyimpan.", "error");
-      } finally {
-        btn.disabled = false;
-        btn.classList.remove("opacity-60");
       }
     }
 
-    async function deleteRecord(id) {
-      const item = records.find(r => String(r.id) === String(id));
+    function populateAgendaDropdown() {
+      const sel = document.getElementById("selectFromAgenda");
+      sel.innerHTML = dataSk.filter((r) => r.jenis_sk === "SK Plt").map((r) => `<option value="${esc(r.id)}">${esc(r.nomor_lengkap)} [${esc(r.status)}] — ${esc(r.nama_pejabat || "(Belum ada nama)")}</option>`).join("");
+    }
+
+    function sendSkToGenerator(id) {
+      const item = dataSk.find((r) => r.id === id);
       if (!item) return;
-      if (!confirm(`Hapus data nomor ${item.nomor_lengkap}?`)) return;
+      switchTab("generator");
+      document.getElementById("selectFromAgenda").value = id;
+      applySkItemToForm(item);
+    }
 
-      try {
-        if (apiUrl) {
-          const res = await sendToServer({ action: "delete", id: item.id });
-          if (res.status !== "success") {
-            showToast(res.message || "Gagal menghapus di Google Sheets", "error");
-            return;
-          }
+    function pullFromAgenda() {
+      const item = dataSk.find((r) => r.id === document.getElementById("selectFromAgenda").value);
+      if (item) applySkItemToForm(item);
+    }
+
+    function applySkItemToForm(item) {
+      const det = detailPltMap[item.nomor_lengkap] || {};
+      const tglParsed = parseAnyDate(item.tanggal_sk);
+      document.getElementById("nomorSurat").value = item.nomor_lengkap || "";
+      document.getElementById("namaPegawai").value = item.nama_pejabat || "";
+      document.getElementById("nipPegawai").value = item.nip || "";
+      document.getElementById("ttlPegawai").value = det.ttl || "";
+      document.getElementById("pangkatGol").value = det.pangkat_gol || "";
+      document.getElementById("jabatanDefinitif").value = det.jabatan_definitif || "";
+      document.getElementById("jabatanPlt").value = det.jabatan_plt || item.jabatan_plt_plh || "";
+      document.getElementById("tanggalPenetapan").value = tglParsed ? formatDateIndo(tglParsed) : (item.tanggal_sk || "");
+      document.getElementById("optKomnas").checked = Boolean(det.dasar_komnas);
+      document.getElementById("optBbppks").checked = Boolean(det.dasar_bbppks);
+      document.getElementById("optRehsos").checked = Boolean(det.dasar_rehsos);
+      document.getElementById("optPoltek").checked = Boolean(det.dasar_poltek);
+      syncFormToQueue(); renderSingleDoc();
+      document.getElementById("statusToast").textContent = `Data ${item.nomor_lengkap} ditarik ke form.`;
+    }
+
+    function getFormData() {
+      return {
+        nomor_surat: document.getElementById("nomorSurat").value,
+        dasar_komnas: document.getElementById("optKomnas").checked,
+        dasar_bbppks: document.getElementById("optBbppks").checked,
+        dasar_rehsos: document.getElementById("optRehsos").checked,
+        dasar_poltek: document.getElementById("optPoltek").checked,
+        nama: document.getElementById("namaPegawai").value,
+        nip: document.getElementById("nipPegawai").value,
+        ttl: document.getElementById("ttlPegawai").value,
+        pangkat_gol: document.getElementById("pangkatGol").value,
+        jabatan_definitif: document.getElementById("jabatanDefinitif").value,
+        jabatan_plt: document.getElementById("jabatanPlt").value,
+        tempat_penetapan: document.getElementById("tempatPenetapan").value,
+        tanggal_penetapan: document.getElementById("tanggalPenetapan").value,
+        jabatan_penandatangan: document.getElementById("jabatanPenandatangan").value,
+        nama_penandatangan: document.getElementById("namaPenandatangan").value,
+        tembusan: document.getElementById("tembusanList").value
+      };
+    }
+
+    function setFormData(data) {
+      document.getElementById("nomorSurat").value = data.nomor_surat || "";
+      document.getElementById("optKomnas").checked = Boolean(data.dasar_komnas);
+      document.getElementById("optBbppks").checked = Boolean(data.dasar_bbppks);
+      document.getElementById("optRehsos").checked = Boolean(data.dasar_rehsos);
+      document.getElementById("optPoltek").checked = Boolean(data.dasar_poltek);
+      document.getElementById("namaPegawai").value = data.nama || "";
+      document.getElementById("nipPegawai").value = data.nip || "";
+      document.getElementById("ttlPegawai").value = data.ttl || "";
+      document.getElementById("pangkatGol").value = data.pangkat_gol || "";
+      document.getElementById("jabatanDefinitif").value = data.jabatan_definitif || "";
+      document.getElementById("jabatanPlt").value = data.jabatan_plt || "";
+      document.getElementById("tempatPenetapan").value = data.tempat_penetapan || "Jakarta";
+      document.getElementById("tanggalPenetapan").value = data.tanggal_penetapan || "";
+      document.getElementById("jabatanPenandatangan").value = data.jabatan_penandatangan || "MENTERI SOSIAL REPUBLIK INDONESIA,";
+      document.getElementById("namaPenandatangan").value = data.nama_penandatangan || "SAIFULLAH YUSUF";
+      document.getElementById("tembusanList").value = data.tembusan || "";
+    }
+
+    async function simpanKeSimulasi() {
+      const batch = importedRecords.length ? importedRecords : [getFormData()];
+      const gasPayload = [];
+
+      batch.forEach((item) => {
+        const noSurat = (item.nomor_surat || "").trim();
+        if (!noSurat) return;
+        detailPltMap[noSurat] = {
+          ttl: item.ttl, pangkat_gol: item.pangkat_gol, jabatan_definitif: item.jabatan_definitif, jabatan_plt: item.jabatan_plt,
+          dasar_komnas: item.dasar_komnas, dasar_bbppks: item.dasar_bbppks, dasar_rehsos: item.dasar_rehsos, dasar_poltek: item.dasar_poltek
+        };
+        const parsedDate = parseAnyDate(item.tanggal_penetapan);
+        const isoDate = parsedDate ? `${parsedDate.getFullYear()}-${String(parsedDate.getMonth() + 1).padStart(2, "0")}-${String(parsedDate.getDate()).padStart(2, "0")}` : item.tanggal_penetapan;
+        const existingIdx = dataSk.findIndex((r) => r.nomor_lengkap === noSurat);
+        const nextStatus = existingIdx !== -1 ? dataSk[existingIdx].status : "Proses";
+
+        if (existingIdx !== -1) {
+          dataSk[existingIdx].nama_pejabat = item.nama;
+          dataSk[existingIdx].nip = item.nip;
+          dataSk[existingIdx].jabatan_plt_plh = item.jabatan_plt;
+          dataSk[existingIdx].tanggal_sk = isoDate || dataSk[existingIdx].tanggal_sk;
+        } else {
+          dataSk.push({
+            id: "SK-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5),
+            awalan: "PLT-", nomor_urut: getNextUrut(), kode_surat: "/MS/12/2026", nomor_lengkap: noSurat,
+            jenis_sk: "SK Plt", status: "Proses", tanggal_sk: isoDate, nama_pejabat: item.nama, nip: item.nip,
+            jabatan_plt_plh: item.jabatan_plt, unit_kerja: item.jabatan_plt, pic_booking: "Toni", keterangan: "Dari Generator Surat Plt"
+          });
         }
-        records = records.filter(r => String(r.id) !== String(id));
-        localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(records));
-        refreshAll();
-        showToast(`Nomor ${item.nomor_lengkap} telah dihapus.`, "info");
-      } catch (err) {
-        showToast("Gagal menghapus data.", "error");
-      }
-    }
-
-    // =========================================================================
-    // 6. SETTINGS MODAL, COPY & EXPORT CSV
-    // =========================================================================
-    function openSettingsModal() {
-      document.getElementById("inputApiUrl").value = apiUrl;
-      document.getElementById("settingsModal").classList.remove("hidden");
-    }
-
-    function closeSettingsModal() {
-      document.getElementById("settingsModal").classList.add("hidden");
-    }
-
-    function saveApiUrl() {
-      const val = document.getElementById("inputApiUrl").value.trim();
-      if (!val.startsWith("https://script.google.com/")) {
-        showToast("URL harus diawali https://script.google.com/...", "error");
-        return;
-      }
-      apiUrl = val;
-      localStorage.setItem(STORAGE_KEY_API, apiUrl);
-      updateConnectionUI();
-      closeSettingsModal();
-      syncFromServer();
-    }
-
-    function clearApiUrl() {
-      apiUrl = "";
-      localStorage.removeItem(STORAGE_KEY_API);
-      document.getElementById("inputApiUrl").value = "";
-      updateConnectionUI();
-      closeSettingsModal();
-      showToast("Koneksi Google Sheets diputuskan (kembali ke mode lokal).", "info");
-    }
-
-    function copyNomor(text) {
-      navigator.clipboard.writeText(text).then(() => {
-        showToast(`Disalin: ${text}`, "success");
+        gasPayload.push({ ...item, tanggal_iso: isoDate, status_sk: nextStatus });
       });
+
+      saveLocalState();
+      renderAll();
+      document.getElementById("statusToast").textContent = `${batch.length} data tersimpan & monitoring 90 hari diperbarui.`;
+
+      if (getGasUrl()) {
+        try {
+          await postToGas({ action: "saveSuratBatch", items: gasPayload });
+        } catch (err) {}
+      }
     }
 
-    function exportCSV() {
-      const headers = [
-        "id", "awalan", "nomor_urut", "kode_surat", "nomor_lengkap",
-        "jenis_sk", "status", "tanggal_sk", "nama_pejabat", "nip",
-        "jabatan_plt_plh", "unit_kerja", "pic_booking", "keterangan", "updated_at"
+    function buildPaperHtml(data) {
+      const dasarItems = [
+        "Undang-Undang Nomor 20 Tahun 2023 tentang Aparatur Sipil Negara;",
+        "Peraturan Pemerintah Nomor 11 Tahun 2017 tentang Manajemen Pegawai Negeri Sipil sebagaimana telah diubah dengan Peraturan Pemerintah Nomor 17 Tahun 2020;",
+        "Peraturan Presiden Nomor 162 Tahun 2024 tentang Kementerian Sosial sebagaimana telah diubah dengan Peraturan Presiden Nomor 22 Tahun 2026;"
       ];
-      const csvRows = [headers.join(",")];
-      records.forEach(r => {
-        const row = headers.map(h => {
-          const val = String(r[h] ?? "").replace(/"/g, '""');
-          return `"${val}"`;
-        });
-        csvRows.push(row.join(","));
+      if (data.dasar_komnas) dasarItems.push(`<span class="editable-red">Peraturan Menteri Sosial Nomor 10 Tahun 2021 tentang Organisasi dan Tata Kerja Sekretariat Komisi Nasional Disabilitas;</span>`);
+      if (data.dasar_bbppks) dasarItems.push(`<span class="editable-red">Peraturan Menteri Sosial Nomor 2 Tahun 2022 tentang Organisasi dan Tata Kerja Balai Besar Pendidikan dan Pelatihan Kesejahteraan Sosial;</span>`);
+      if (data.dasar_rehsos) dasarItems.push(`<span class="editable-red">Peraturan Menteri Sosial Nomor 3 Tahun 2022 tentang Organisasi dan Tata Kerja Unit Pelaksana Teknis di Lingkungan Direktorat Jenderal Rehabilitasi Sosial sebagaimana telah diubah dengan Peraturan Menteri Sosial Nomor 6 Tahun 2024;</span>`);
+      if (data.dasar_poltek) dasarItems.push(`<span class="editable-red">Peraturan Menteri Sosial Nomor 6 Tahun 2022 tentang Organisasi dan Tata Kerja Politeknik Kesejahteraan Sosial Bandung;</span>`);
+      dasarItems.push("Peraturan Menteri Sosial Nomor 2 Tahun 2025 tentang Organisasi dan Tata Kerja Kementerian Sosial sebagaimana telah beberapa kali diubah terakhir dengan Peraturan Menteri Sosial Nomor 5 Tahun 2026;");
+      dasarItems.push("Surat Edaran Kepala Badan Kepegawaian Negara Nomor 1/SE/I/2021 tentang Kewenangan Pelaksana Harian dan Pelaksana Tugas Dalam Aspek Kepegawaian.");
+
+      const dasarHtml = dasarItems.map((item, idx) => `<tr><td class="col-num">${idx + 1}.</td><td>${item}</td></tr>`).join("");
+      const tembusanLines = String(data.tembusan || "").split(/\r?\n|;/).map((s) => s.trim()).filter(Boolean).map((line, i, arr) => (line.endsWith(".") || line.endsWith(";")) ? line : (i === arr.length - 1 ? line + "." : line + ";"));
+      const tembusanHtml = tembusanLines.map((line) => `<li><span class="editable-red">${esc(line)}</span></li>`).join("");
+
+      return `
+        <article class="paper-a4">
+          <div class="doc-title">SURAT PERINTAH PELAKSANA TUGAS</div>
+          <div class="doc-number">Nomor : <span class="editable-red">${esc(data.nomor_surat)}</span></div>
+          <table class="layout-table"><tr><td class="col-label">Dasar</td><td class="col-colon">:</td><td><table class="sub-table">${dasarHtml}</table></td></tr></table>
+          <div class="menunjuk-heading">MENUNJUK :</div>
+          <table class="layout-table">
+            <tr>
+              <td class="col-label">Kepada</td><td class="col-colon">:</td>
+              <td>
+                <table class="sub-table">
+                  <tr><td class="sub-label">Nama</td><td class="sub-colon">:</td><td><span class="editable-red">${esc(data.nama)}</span></td></tr>
+                  <tr><td class="sub-label">NIP</td><td class="sub-colon">:</td><td><span class="editable-red">${esc(data.nip)}</span></td></tr>
+                  <tr><td class="sub-label">Tempat tanggal lahir</td><td class="sub-colon">:</td><td><span class="editable-red">${esc(data.ttl)}</span></td></tr>
+                  <tr><td class="sub-label">Pangkat/Gol. Ruang</td><td class="sub-colon">:</td><td><span class="editable-red">${esc(data.pangkat_gol)}</span></td></tr>
+                  <tr><td class="sub-label">Jabatan</td><td class="sub-colon">:</td><td><span class="editable-red">${esc(data.jabatan_definitif)}</span></td></tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label" style="padding-top:10px;">Untuk</td><td class="col-colon" style="padding-top:10px;">:</td>
+              <td style="padding-top:10px;">
+                <table class="sub-table">
+                  <tr><td class="col-num">1.</td><td>Terhitung mulai Surat Perintah Pelaksana Tugas ini ditetapkan, disamping jabatannya sebagai <span class="editable-red">${esc(data.jabatan_definitif)}</span>, juga melaksanakan tugas sebagai Pelaksana Tugas <span class="editable-red">${esc(data.jabatan_plt)}</span>, sampai dengan pejabat definitif ditetapkan.</td></tr>
+                  <tr><td class="col-num">2.</td><td>Hal-hal yang terkait dengan pengambilan kebijakan yang strategis/penting untuk dikonsultasikan terlebih dahulu dengan Pimpinan.</td></tr>
+                  <tr><td class="col-num">3.</td><td>Melaksanakan perintah ini dengan seksama dan penuh tanggung jawab.</td></tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+          <div class="ttd-block"><div class="ttd-inner"><div class="ttd-date-row"><span class="ttd-date-label">Ditetapkan di</span><span class="ttd-date-val">${esc(data.tempat_penetapan)}</span></div><div class="ttd-date-row"><span class="ttd-date-label">pada tanggal</span><span class="ttd-date-val"><span class="editable-red">${esc(data.tanggal_penetapan)}</span></span></div><div class="ttd-jabatan">${esc(data.jabatan_penandatangan)}</div><div class="ttd-nama">${esc(data.nama_penandatangan)}</div></div></div>
+          <div class="tembusan-block"><div>Tembusan:</div><ol>${tembusanHtml}</ol></div>
+        </article>
+      `;
+    }
+
+    function renderSingleDoc() { document.getElementById("previewWrap").innerHTML = buildPaperHtml(getFormData()); }
+
+    function printSingle() {
+      document.body.classList.remove("print-monitoring");
+      renderSingleDoc();
+      setTimeout(() => window.print(), 100);
+    }
+
+    function printAllImported() {
+      if (!importedRecords.length) return;
+      document.body.classList.remove("print-monitoring");
+      document.getElementById("previewWrap").innerHTML = importedRecords.map((r) => buildPaperHtml(r)).join("");
+      setTimeout(() => {
+        window.print();
+        if (selectedIndex >= 0 && importedRecords[selectedIndex]) { setFormData(importedRecords[selectedIndex]); renderSingleDoc(); }
+      }, 150);
+    }
+
+    function syncFormToQueue() {
+      if (selectedIndex >= 0 && importedRecords[selectedIndex]) { importedRecords[selectedIndex] = getFormData(); renderQueueList(); }
+    }
+
+    function renderQueueList() {
+      const box = document.getElementById("queueList");
+      if (!importedRecords.length) { box.innerHTML = ""; return; }
+      box.innerHTML = importedRecords.map((item, idx) => `<div class="queue-item ${idx === selectedIndex ? "active" : ""}" onclick="selectImportedRecord(${idx})"><div><strong>${idx + 1}. ${esc(item.nama || "(Tanpa Nama)")}</strong><small>${esc(item.nomor_surat)}</small></div><span style="font-size:11px; color:#38bdf8;">Pilih</span></div>`).join("");
+    }
+
+    function selectImportedRecord(idx) { selectedIndex = idx; setFormData(importedRecords[idx]); renderQueueList(); renderSingleDoc(); }
+
+    function downloadTemplateExcel() {
+      const rows = [{
+        nomor_surat: "PLT-035/MS/12/2026", dasar_komnas: "TIDAK", dasar_bbppks: "TIDAK", dasar_rehsos: "YA", dasar_poltek: "TIDAK",
+        nama: "BUDI SANTOSO, S.Sos., M.Si.", nip: "198104122006041002", ttl: "Jakarta, 12 April 1981", pangkat_gol: "Pembina Tk. I (IV/b)",
+        jabatan_definitif: "Kepala Bagian Tata Usaha pada Sentra Terpadu Inten Soeweno di Cibinong", jabatan_plt: "Kepala Sentra Terpadu Inten Soeweno di Cibinong",
+        tempat_penetapan: "Jakarta", tanggal_penetapan: "16 Desember 2026", jabatan_penandatangan: "MENTERI SOSIAL REPUBLIK INDONESIA,", nama_penandatangan: "SAIFULLAH YUSUF",
+        tembusan: "Sekretaris Jenderal Kementerian Sosial; Direktur Jenderal Rehabilitasi Sosial"
+      }];
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Data_Surat_Plt");
+      XLSX.writeFile(wb, "Template_Import_Surat_Plt.xlsx");
+    }
+
+    function handleExcelUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const wb = XLSX.read(new Uint8Array(e.target.result), { type: "array" });
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
+        if (!rows.length) return;
+        importedRecords = rows.map((r) => ({
+          nomor_surat: String(r.nomor_surat || "").trim(),
+          dasar_komnas: isTrueFlag(r.dasar_komnas), dasar_bbppks: isTrueFlag(r.dasar_bbppks),
+          dasar_rehsos: isTrueFlag(r.dasar_rehsos), dasar_poltek: isTrueFlag(r.dasar_poltek),
+          nama: String(r.nama || "").trim(), nip: String(r.nip || "").trim(), ttl: String(r.ttl || "").trim(), pangkat_gol: String(r.pangkat_gol || "").trim(),
+          jabatan_definitif: String(r.jabatan_definitif || "").trim(), jabatan_plt: String(r.jabatan_plt || "").trim(),
+          tempat_penetapan: String(r.tempat_penetapan || "Jakarta").trim(), tanggal_penetapan: String(r.tanggal_penetapan || "").trim(),
+          jabatan_penandatangan: String(r.jabatan_penandatangan || "MENTERI SOSIAL REPUBLIK INDONESIA,").trim(),
+          nama_penandatangan: String(r.nama_penandatangan || "SAIFULLAH YUSUF").trim(),
+          tembusan: String(r.tembusan || "").replace(/;\s*/g, ";\n").trim()
+        }));
+        selectImportedRecord(0);
+        const btn = document.getElementById("btnPrintAll");
+        btn.style.display = "inline-block";
+        btn.textContent = `Cetak Semua Import (${importedRecords.length})`;
+      };
+      reader.readAsArrayBuffer(file);
+      event.target.value = "";
+    }
+
+    function getFilteredMonitoringRows(allRows) {
+      const q = (document.getElementById("searchMonitoring").value || "").toLowerCase().trim();
+      const fSt = document.getElementById("filterStatusPlt").value;
+      return allRows.filter((row) => {
+        if (fSt !== "ALL" && row.statusKey !== fSt) return false;
+        if (!q) return true;
+        return `${row.nomor_lengkap} ${row.chainSummary} ${row.nama_pejabat} ${row.nip} ${row.jabatan_plt_plh} ${row.statusLabel}`.toLowerCase().includes(q);
       });
-      const blob = new Blob(["\uFEFF" + csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `Agenda_SK_Plt_Plh_OSDM_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
     }
 
-    let toastTimer;
-    function showToast(msg, type = "info") {
-      const toast = document.getElementById("toast");
-      const box = document.getElementById("toastBox");
-      document.getElementById("toastMsg").textContent = msg;
+    function renderMonitoring() {
+      const allRows = buildEnrichedMonitoringList();
+      const warnRows = allRows.filter((x) => x.statusKey === "WARN");
+      const aktifRows = allRows.filter((x) => x.statusKey === "AKTIF");
+      const selesaiRows = allRows.filter((x) => x.statusKey === "SELESAI");
+      const diperpanjangRows = allRows.filter((x) => x.statusKey === "DIPERPANJANG");
 
-      box.className = "px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 " +
-        (type === "success" ? "bg-emerald-700 text-white" :
-         type === "error"   ? "bg-red-700 text-white" :
-                              "bg-slate-900 text-white");
+      const banner = document.getElementById("alertBanner");
+      const list = document.getElementById("alertList");
+      if (warnRows.length) {
+        banner.style.display = "flex";
+        document.getElementById("alertBannerCount").textContent = `${warnRows.length} penugasan aktif sisa ≤ 15 hari`;
+        list.innerHTML = warnRows.map((u) => `<li><strong>${esc(u.nama_pejabat || "(Belum ada nama)")}</strong> (${esc(u.nomor_lengkap)} • Periode ke-${u.periodeKe}) — ${esc(u.jabatan_plt_plh || "-")} | Tgl TTD: ${esc(u.tanggal_sk)} | Hari ke-90: <strong>${esc(u.dueDateText)}</strong> → <strong>${esc(u.statusLabel)}</strong></li>`).join("");
+      } else { banner.style.display = "none"; }
 
-      toast.classList.remove("hidden");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
+      document.getElementById("summaryPills").innerHTML = `
+        <span class="pill warn">Mau Habis (≤ 15 Hari): ${warnRows.length}</span>
+        <span class="pill ok">Aktif (&gt; 15 Hari): ${aktifRows.length}</span>
+        <span class="pill info">Selesai / Berakhir: ${selesaiRows.length}</span>
+        <span class="pill">Diperpanjang (Arsip): ${diperpanjangRows.length}</span>
+      `;
+
+      const filtered = getFilteredMonitoringRows(allRows);
+      document.getElementById("monitoringBody").innerHTML = filtered.length
+        ? filtered.map((row, idx) => {
+            const cls = row.statusKey === "WARN" ? "badge-warn" : (row.statusKey === "AKTIF" ? "badge-ok" : "badge-info");
+            return `
+              <tr>
+                <td>${idx + 1}</td>
+                <td><div><strong>${esc(row.nomor_lengkap)}</strong> <span class="badge-status badge-chain">Periode ke-${row.periodeKe}/${row.totalPeriode}</span></div>${row.totalPeriode > 1 ? `<div class="chain-sub">Rantai: ${esc(row.chainSummary)}</div>` : ""}</td>
+                <td><div><strong>${esc(row.nama_pejabat || "-")}</strong></div><div style="font-size:11px; color:#94a3b8;">${esc(row.nip || "-")}</div></td>
+                <td>${esc(row.jabatan_plt_plh || "-")}</td>
+                <td>${esc(row.startDateObj ? formatDateIndo(row.startDateObj) : row.tanggal_sk)}</td>
+                <td>${esc(row.dueDateText)}</td>
+                <td>${row.remainingDays !== null ? row.remainingDays + " hari" : "-"}</td>
+                <td><span class="badge-status ${cls}">${esc(row.statusLabel)}</span></td>
+                <td class="col-aksi"><button type="button" class="btn-mini" onclick="sendSkToGenerator('${esc(row.id)}')">Buka Surat</button></td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="9" style="text-align:center; color:#94a3b8; padding:14px;">Tidak ada data sesuai filter.</td></tr>`;
     }
 
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+    function exportMonitoringExcel() {
+      const rows = getFilteredMonitoringRows(buildEnrichedMonitoringList()).map((r, i) => ({
+        No: i + 1, Nomor_Surat: r.nomor_lengkap, Periode_Ke: r.periodeKe, Total_Periode: r.totalPeriode,
+        Rantai_SK: r.chainSummary, Nama_Pejabat: r.nama_pejabat, NIP: r.nip, Jabatan_Plt: r.jabatan_plt_plh,
+        Tgl_TTD_Hari_Ke_1: r.tanggal_sk, Tanggal_Hari_Ke_90: r.dueDateText, Sisa_Hari: r.remainingDays, Status: r.statusLabel
+      }));
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Monitoring_Plt_90_Hari");
+      XLSX.writeFile(wb, `Monitoring_Plt_90_Hari_${new Date().toISOString().slice(0, 10)}.xlsx`);
     }
+
+    function printMonitoringPdf() {
+      document.getElementById("monPrintMeta").textContent = `Dicetak: ${formatDateIndo(new Date())}`;
+      document.body.classList.add("print-monitoring");
+      setTimeout(() => { window.print(); document.body.classList.remove("print-monitoring"); }, 100);
+    }
+
+    function renderAll() { renderPenomoran(); populateAgendaDropdown(); renderMonitoring(); renderSingleDoc(); }
+
+    syncFromCloud();
   </script>
 </body>
 </html>

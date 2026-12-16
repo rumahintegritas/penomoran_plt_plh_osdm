@@ -353,11 +353,11 @@
     }
 
     .paper-a4 {
-      width: 210mm;
-      min-height: 297mm;
+      width: 215mm;
+      min-height: 330mm;
       background: #ffffff;
       color: #000000;
-      padding: 20mm 22mm 20mm 25mm;
+      padding: 43mm 20mm 18mm 23mm;
       font-family: Arial, sans-serif;
       font-size: 11pt;
       line-height: 1.38;
@@ -460,7 +460,10 @@
     }
 
     @media print {
-      @page { size: A4 portrait; margin: 15mm 15mm 15mm 15mm; }
+      @page {
+        size: 215mm 330mm portrait;
+        margin: 43mm 20mm 18mm 23mm;
+      }
       html, body { background: #ffffff !important; color: #000000 !important; width: 100%; height: auto; }
       header.app-header, .conn-bar, .alert-banner, .nav-tabs, .form-card, .modal-backdrop, .no-print { display: none !important; }
       body.print-monitoring #tab-penomoran, body.print-monitoring #tab-generator { display: none !important; }
@@ -729,7 +732,8 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
       </div>
     </div>
   </div>
-<script>
+
+  <script>
     const KEY_SK = "sip_skplt_data_sk_v3";
     const KEY_DETAIL = "sip_skplt_detail_plt_v3";
     const KEY_GAS_URL = "sip_skplt_gas_url_v3";

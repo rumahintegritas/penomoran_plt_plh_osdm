@@ -357,42 +357,42 @@
       min-height: 330mm;
       background: #ffffff;
       color: #000000;
-      padding: 43mm 20mm 18mm 23mm;
+      padding: 50mm 25mm 12mm 27mm;
       font-family: Arial, sans-serif;
-      font-size: 11pt;
-      line-height: 1.38;
+      font-size: 10.5pt;
+      line-height: 1.26;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
-    .doc-title { text-align: center; font-weight: bold; font-size: 12pt; text-decoration: underline; text-underline-offset: 3px; margin-bottom: 4px; }
-    .doc-number { text-align: center; font-size: 11pt; margin-bottom: 18px; }
-    .menunjuk-heading { text-align: center; font-size: 11pt; text-decoration: underline; text-underline-offset: 3px; margin: 14px 0 10px; }
+    .doc-title { text-align: center; font-weight: bold; font-size: 12pt; text-decoration: underline; text-underline-offset: 3px; margin-bottom: 2px; }
+    .doc-number { text-align: center; font-size: 11pt; margin-bottom: 10px; }
+    .menunjuk-heading { text-align: center; font-size: 11pt; text-decoration: underline; text-underline-offset: 3px; margin: 8px 0 6px; }
 
     .editable-red { color: var(--red-field); }
     body.hide-red .editable-red { color: #000000; }
 
     table.layout-table { width: 100%; border-collapse: collapse; vertical-align: top; }
-    table.layout-table > tbody > tr > td { vertical-align: top; padding: 2px 0; }
+    table.layout-table > tbody > tr > td { vertical-align: top; padding: 1px 0; }
     .col-label { width: 110px; text-align: left; }
     .col-colon { width: 14px; text-align: center; }
     .col-num { width: 22px; text-align: left; }
 
     .sub-table { width: 100%; border-collapse: collapse; }
-    .sub-table > tbody > tr > td { padding: 1.5px 0; vertical-align: top; text-align: justify; }
+    .sub-table > tbody > tr > td { padding: 1px 0; vertical-align: top; text-align: justify; }
     .sub-label { width: 145px; text-align: left !important; }
     .sub-colon { width: 14px; text-align: center !important; }
 
-    .ttd-block { margin-top: 26px; display: flex; justify-content: flex-end; }
+    .ttd-block { margin-top: 14px; display: flex; justify-content: flex-end; }
     .ttd-inner { width: 315px; }
-    .ttd-date-row { display: flex; justify-content: flex-start; margin-bottom: 4px; }
+    .ttd-date-row { display: flex; justify-content: flex-start; margin-bottom: 2px; }
     .ttd-date-label { width: 115px; }
     .ttd-date-val { flex: 1; }
-    .ttd-jabatan { margin-top: 6px; font-weight: bold; margin-bottom: 66px; }
+    .ttd-jabatan { margin-top: 4px; font-weight: bold; margin-bottom: 48px; }
     .ttd-nama { font-weight: bold; }
 
-    .tembusan-block { margin-top: 22px; font-size: 10.5pt; }
-    .tembusan-block ol { margin: 4px 0 0 18px; padding: 0; }
-    .tembusan-block li { text-align: justify; margin-bottom: 2px; }
+    .tembusan-block { margin-top: 12px; font-size: 10.5pt; }
+    .tembusan-block ol { margin: 2px 0 0 18px; padding: 0; }
+    .tembusan-block li { text-align: justify; margin-bottom: 1px; }
 
     .modal-backdrop {
       position: fixed;
@@ -460,38 +460,40 @@
     }
 
     @media print {
-  @page {
-    size: 215mm 330mm portrait;
-    margin: 0;
-  }
-  html, body { background: #ffffff !important; color: #000000 !important; width: 100%; height: auto; }
-  header.app-header, .conn-bar, .alert-banner, .nav-tabs, .form-card, .modal-backdrop, .no-print { display: none !important; }
-  body.print-monitoring #tab-penomoran, body.print-monitoring #tab-generator { display: none !important; }
-  body.print-monitoring #tab-monitoring { display: block !important; }
-  body.print-monitoring .card-box { background: #ffffff !important; color: #000000 !important; border: none !important; padding: 15mm !important; margin: 0 !important; }
-  body.print-monitoring .filter-bar, body.print-monitoring .col-aksi, body.print-monitoring td.col-aksi { display: none !important; }
-  body.print-monitoring .mon-print-header { display: block !important; margin-bottom: 12px; color: #000000 !important; }
-  body.print-monitoring .table-wrap { border: 1px solid #000000 !important; overflow: visible !important; }
-  body.print-monitoring table.data-table { min-width: 0 !important; width: 100% !important; font-size: 9pt !important; }
-  body.print-monitoring table.data-table th, body.print-monitoring table.data-table td { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000 !important; padding: 5px 6px !important; }
-  body.print-monitoring .badge-status, body.print-monitoring .pill { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000 !important; }
-  body:not(.print-monitoring) #tab-penomoran, body:not(.print-monitoring) #tab-monitoring { display: none !important; }
-  body:not(.print-monitoring) #tab-generator { display: block !important; }
-  body:not(.print-monitoring) .container-main, body:not(.print-monitoring) .workspace, body:not(.print-monitoring) .preview-wrap { display: block !important; padding: 0 !important; margin: 0 !important; background: #ffffff !important; max-width: none !important; overflow: visible !important; }
-  .paper-a4 {
-    width: 215mm !important;
-    min-height: 325mm !important;
-    padding: 50mm 25mm 15mm 27mm !important;
-    margin: 0 !important;
-    box-shadow: none !important;
-    color: #000000 !important;
-    background: #ffffff !important;
-    page-break-after: always;
-    break-after: page;
-  }
-  .paper-a4:last-child { page-break-after: auto; break-after: auto; }
-  .paper-a4 *, .editable-red, body.hide-red .editable-red { color: #000000 !important; -webkit-text-fill-color: #000000 !important; }
-}
+      @page {
+        size: 215mm 330mm portrait;
+        margin: 0;
+      }
+      html, body { background: #ffffff !important; color: #000000 !important; width: 100%; height: auto; }
+      header.app-header, .conn-bar, .alert-banner, .nav-tabs, .form-card, .modal-backdrop, .no-print { display: none !important; }
+      body.print-monitoring #tab-penomoran, body.print-monitoring #tab-generator { display: none !important; }
+      body.print-monitoring #tab-monitoring { display: block !important; }
+      body.print-monitoring .card-box { background: #ffffff !important; color: #000000 !important; border: none !important; padding: 15mm !important; margin: 0 !important; }
+      body.print-monitoring .filter-bar, body.print-monitoring .col-aksi, body.print-monitoring td.col-aksi { display: none !important; }
+      body.print-monitoring .mon-print-header { display: block !important; margin-bottom: 12px; color: #000000 !important; }
+      body.print-monitoring .table-wrap { border: 1px solid #000000 !important; overflow: visible !important; }
+      body.print-monitoring table.data-table { min-width: 0 !important; width: 100% !important; font-size: 9pt !important; }
+      body.print-monitoring table.data-table th, body.print-monitoring table.data-table td { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000 !important; padding: 5px 6px !important; }
+      body.print-monitoring .badge-status, body.print-monitoring .pill { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000 !important; }
+      body:not(.print-monitoring) #tab-penomoran, body:not(.print-monitoring) #tab-monitoring { display: none !important; }
+      body:not(.print-monitoring) #tab-generator { display: block !important; }
+      body:not(.print-monitoring) .container-main, body:not(.print-monitoring) .workspace, body:not(.print-monitoring) .preview-wrap { display: block !important; padding: 0 !important; margin: 0 !important; background: #ffffff !important; max-width: none !important; overflow: visible !important; }
+      .paper-a4 {
+        width: 215mm !important;
+        min-height: 320mm !important;
+        padding: 50mm 25mm 12mm 27mm !important;
+        margin: 0 !important;
+        font-size: 10.5pt !important;
+        line-height: 1.26 !important;
+        box-shadow: none !important;
+        color: #000000 !important;
+        background: #ffffff !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .paper-a4:last-child { page-break-after: auto; break-after: auto; }
+      .paper-a4 *, .editable-red, body.hide-red .editable-red { color: #000000 !important; -webkit-text-fill-color: #000000 !important; }
+    }
   </style>
 </head>
 <body>
@@ -1458,8 +1460,8 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
               </td>
             </tr>
             <tr>
-              <td class="col-label" style="padding-top:10px;">Untuk</td><td class="col-colon" style="padding-top:10px;">:</td>
-              <td style="padding-top:10px;">
+              <td class="col-label" style="padding-top:6px;">Untuk</td><td class="col-colon" style="padding-top:6px;">:</td>
+              <td style="padding-top:6px;">
                 <table class="sub-table">
                   <tr><td class="col-num">1.</td><td>Terhitung mulai Surat Perintah Pelaksana Tugas ini ditetapkan, disamping jabatannya sebagai <span class="editable-red">${esc(data.jabatan_definitif)}</span>, juga melaksanakan tugas sebagai Pelaksana Tugas <span class="editable-red">${esc(data.jabatan_plt)}</span>, sampai dengan pejabat definitif ditetapkan.</td></tr>
                   <tr><td class="col-num">2.</td><td>Hal-hal yang terkait dengan pengambilan kebijakan yang strategis/penting untuk dikonsultasikan terlebih dahulu dengan Pimpinan.</td></tr>

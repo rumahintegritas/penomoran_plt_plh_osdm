@@ -49,24 +49,10 @@
       gap: 12px;
     }
 
-    header.app-header h1 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-    }
+    header.app-header h1 { margin: 0; font-size: 18px; font-weight: 700; }
+    header.app-header p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
 
-    header.app-header p {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     button {
       border: 1px solid var(--border);
@@ -80,11 +66,7 @@
       transition: 0.15s ease;
     }
 
-    button:hover {
-      border-color: var(--accent);
-      background: #1e3a5f;
-    }
-
+    button:hover { border-color: var(--accent); background: #1e3a5f; }
     button.primary { background: #0284c7; border-color: #0284c7; color: #fff; }
     button.primary:hover { background: #0369a1; }
     button.success { background: #15803d; border-color: #15803d; color: #fff; }
@@ -97,11 +79,7 @@
       border-color: #ef4444;
       color: #fca5a5;
     }
-
-    button.lock-btn:hover {
-      background: rgba(239, 68, 68, 0.28);
-      border-color: #f87171;
-    }
+    button.lock-btn:hover { background: rgba(239, 68, 68, 0.28); border-color: #f87171; }
 
     button.unlock-btn {
       background: rgba(245, 158, 11, 0.16);
@@ -109,11 +87,7 @@
       color: #fcd34d;
     }
 
-    .container-main {
-      max-width: 1480px;
-      margin: 0 auto;
-      padding: 16px 20px 32px;
-    }
+    .container-main { max-width: 1480px; margin: 0 auto; padding: 16px 20px 32px; }
 
     .conn-bar {
       background: var(--panel);
@@ -162,13 +136,7 @@
       color: var(--warn-text);
     }
 
-    .alert-list {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 12.5px;
-      color: #f8fafc;
-      line-height: 1.45;
-    }
+    .alert-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: #f8fafc; line-height: 1.45; }
 
     .nav-tabs {
       display: flex;
@@ -211,26 +179,9 @@
       padding: 13px;
     }
 
-    .stat-label {
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .stat-val {
-      font-size: 21px;
-      font-weight: 800;
-      margin-top: 4px;
-      color: #fff;
-    }
-
-    .stat-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .stat-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); font-weight: 700; }
+    .stat-val { font-size: 21px; font-weight: 800; margin-top: 4px; color: #fff; }
+    .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .card-box {
       background: var(--panel);
@@ -249,18 +200,9 @@
       margin-bottom: 12px;
     }
 
-    .card-top h2 {
-      margin: 0;
-      font-size: 15px;
-      color: var(--accent);
-    }
+    .card-top h2 { margin: 0; font-size: 15px; color: var(--accent); }
 
-    .summary-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 12px;
-    }
+    .summary-pills { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; }
 
     .pill {
       padding: 4px 10px;
@@ -275,13 +217,7 @@
     .pill.proc { border-color: var(--proc-border); color: var(--proc-text); background: var(--proc-bg); }
     .pill.info { border-color: var(--info-border); color: var(--info-text); background: var(--info-bg); }
 
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-      align-items: center;
-    }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
 
     .filter-bar input,
     .filter-bar select {
@@ -295,19 +231,9 @@
 
     .filter-bar input { min-width: 240px; flex: 1; }
 
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
 
-    table.data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-      min-width: 980px;
-    }
-
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 980px; }
     table.data-table th {
       background: #0b1220;
       color: #cbd5e1;
@@ -316,25 +242,10 @@
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
-
-    table.data-table td {
-      padding: 8px 10px;
-      border-bottom: 1px solid #263349;
-      vertical-align: top;
-      color: #e2e8f0;
-    }
-
+    table.data-table td { padding: 8px 10px; border-bottom: 1px solid #263349; vertical-align: top; color: #e2e8f0; }
     table.data-table tr:hover td { background: rgba(56, 189, 248, 0.06); }
 
-    .badge-status {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
+    .badge-status { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; white-space: nowrap; }
     .badge-ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
     .badge-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
     .badge-proc { background: var(--proc-bg); color: var(--proc-text); border: 1px solid var(--proc-border); }
@@ -344,11 +255,7 @@
     .chain-sub { font-size: 11px; color: #94a3b8; margin-top: 3px; }
     .btn-mini { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
 
-    .workspace {
-      display: grid;
-      grid-template-columns: 435px 1fr;
-      gap: 20px;
-    }
+    .workspace { display: grid; grid-template-columns: 445px 1fr; gap: 20px; }
 
     .form-card {
       background: var(--panel);
@@ -375,9 +282,17 @@
       margin-bottom: 14px;
     }
 
-    .import-box-title { font-size: 12.5px; font-weight: 700; color: #38bdf8; margin-bottom: 8px; }
-    .import-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-    .queue-list { margin-top: 8px; max-height: 130px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+    .import-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .import-box-title { font-size: 12.5px; font-weight: 700; color: #38bdf8; }
+    .import-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .queue-list { margin-top: 8px; max-height: 165px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
 
     .queue-item {
       display: flex;
@@ -497,13 +412,39 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       width: 100%;
-      max-width: 640px;
+      max-width: 680px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 18px;
     }
 
     .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .batch-pick-list {
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 10px 0 14px;
+      padding-right: 4px;
+    }
+
+    .batch-pick-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .batch-pick-item:hover { border-color: #38bdf8; }
+    .batch-pick-item input { margin-top: 3px; }
+
     .status-toast { margin-top: 8px; font-size: 12px; color: #38bdf8; min-height: 18px; }
     .mon-print-header { display: none; }
 
@@ -544,7 +485,7 @@
   <header class="app-header">
     <div>
       <h1>SIP-SKPLT &amp; SKPLH — Tim Mutasi OSDM</h1>
-      <p>Penomoran &amp; Kunci SK Terbit • Cetak Surat Perintah Plt • Monitoring 90 Hari (Tgl TTD = Hari ke-1)</p>
+      <p>Penomoran &amp; Kunci SK Terbit • Cetak Massal Surat Perintah Plt • Monitoring 90 Hari</p>
     </div>
     <div class="toolbar">
       <button type="button" id="btnToggleRed" onclick="toggleRedHighlight()">Mode Warna Merah: AKTIF</button>
@@ -553,7 +494,6 @@
   </header>
 
   <div class="container-main">
-    <!-- Koneksi Google Apps Script (Opsional: jika kosong otomatis pakai penyimpanan lokal browser) -->
     <div class="conn-bar">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
         <strong>Endpoint Apps Script:</strong>
@@ -563,7 +503,6 @@
       <span id="connStatusText" style="color:#94a3b8;">Mode Lokal (Browser)</span>
     </div>
 
-    <!-- Banner Peringatan Plt Aktif <= 15 Hari -->
     <section class="alert-banner" id="alertBanner" style="display:none;">
       <div class="alert-banner-header">
         <span>Notifikasi Penugasan Plt Aktif Mendekati Batas 90 Hari (Sisa ≤ 15 Hari)</span>
@@ -627,17 +566,19 @@
 
     <!-- TAB 2: GENERATOR SURAT PLT -->
     <section class="tab-pane" id="tab-generator">
-  <div class="card-box no-print" style="margin-bottom:14px; padding:12px 16px;">
+      <div class="card-box no-print" style="margin-bottom:14px; padding:12px 16px;">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
           <div style="font-size:12.5px; color:#cbd5e1;">
-            <strong>Integrasi Agenda Penomoran:</strong> Tarik data SK Plt dari Tab 1 agar nomor &amp; data pejabat otomatis terisi.
+            <strong>Integrasi Agenda &amp; Cetak Massal:</strong> Tarik satu per satu atau pilih banyak SK Plt sekaligus ke antrean cetak.
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <select id="selectFromAgenda" style="padding:7px 10px; border-radius:8px; border:1px solid #334155; background:#0b1220; color:#fff; font-size:12.5px; max-width:360px;"></select>
-            <button type="button" class="primary" onclick="pullFromAgenda()">Tarik ke Form</button>
-            <button type="button" class="success" onclick="simpanKeSimulasi()">Simpan &amp; Update Monitoring</button>
+            <select id="selectFromAgenda" style="padding:7px 10px; border-radius:8px; border:1px solid #334155; background:#0b1220; color:#fff; font-size:12.5px; max-width:300px;"></select>
+            <button type="button" onclick="pullFromAgenda()">Tarik ke Form</button>
+            <button type="button" class="primary" onclick="addSelectedAgendaToQueue()">+ Masuk Antrean</button>
+            <button type="button" class="warn-btn" onclick="openBatchPickModal()">Pilih Banyak SK (Data_SK)</button>
+            <button type="button" class="success" onclick="simpanKeSimulasi()">Simpan Data</button>
             <button type="button" onclick="printSingle()">Cetak 1 Surat</button>
-            <button type="button" class="success" id="btnPrintAll" style="display:none;" onclick="printAllImported()">Cetak Semua Import (0)</button>
+            <button type="button" class="success" id="btnPrintAll" style="display:none;" onclick="printAllImported()">Cetak Semua Antrean (0)</button>
           </div>
         </div>
       </div>
@@ -645,12 +586,16 @@
       <main class="workspace">
         <section class="form-card">
           <div class="import-box">
-            <div class="import-box-title">Import Data Excel (.xlsx / .xls / .csv)</div>
+            <div class="import-box-head">
+              <div class="import-box-title">Antrean Cetak Banyak &amp; Import Excel</div>
+              <button type="button" class="btn-mini" id="btnClearQueue" style="display:none;" onclick="clearPrintQueue()">Kosongkan</button>
+            </div>
             <div class="import-actions">
               <button type="button" onclick="downloadTemplateExcel()">Download Template Excel</button>
               <button type="button" class="primary" onclick="document.getElementById('fileExcel').click()">Upload File Excel</button>
               <input type="file" id="fileExcel" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleExcelUpload(event)" />
             </div>
+            <div id="queueHint" style="font-size:11.5px; color:#94a3b8;">Belum ada antrean multi-cetak. Gunakan <strong>Pilih Banyak SK</strong>, <strong>+ Masuk Antrean</strong>, atau <strong>Upload File Excel</strong>.</div>
             <div class="queue-list" id="queueList"></div>
           </div>
 
@@ -721,7 +666,8 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
       </div>
     </section>
   </div>
-<!-- MODAL TAMBAH / BOOKING / EDIT SK -->
+
+  <!-- MODAL TAMBAH / BOOKING / EDIT SK -->
   <div class="modal-backdrop" id="skModal">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -764,7 +710,26 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
     </div>
   </div>
 
-  <script>
+  <!-- MODAL PILIH BANYAK SK PLT DARI AGENDA DATA_SK -->
+  <div class="modal-backdrop" id="batchPickModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:15px; color:#38bdf8;">Pilih Banyak SK Plt dari Agenda (Data_SK)</h3>
+        <button type="button" onclick="closeBatchPickModal()">Tutup</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <input type="text" id="searchBatchPick" placeholder="Cari nomor SK atau nama pejabat..." oninput="renderBatchPickList()" style="flex:1; min-width:200px; padding:7px 10px; border-radius:8px; border:1px solid #334155; background:#0b1220; color:#fff; font-size:12.5px;" />
+        <button type="button" class="btn-mini" onclick="toggleAllBatchChecks(true)">Centang Semua</button>
+        <button type="button" class="btn-mini" onclick="toggleAllBatchChecks(false)">Batal Centang</button>
+      </div>
+      <div class="batch-pick-list" id="batchPickList"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" onclick="closeBatchPickModal()">Batal</button>
+        <button type="button" class="primary" onclick="confirmBatchPick()">Masukkan ke Antrean Cetak</button>
+      </div>
+    </div>
+  </div>
+<script>
     const KEY_SK = "sip_skplt_data_sk_v3";
     const KEY_DETAIL = "sip_skplt_detail_plt_v3";
     const KEY_GAS_URL = "sip_skplt_gas_url_v3";
@@ -807,7 +772,7 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
 
     let dataSk = [];
     let detailPltMap = {};
-    let unlockedSkIds = new Set(); // Menyimpan ID SK Terbit yang sengaja dibuka kuncinya
+    let unlockedSkIds = new Set();
     let importedRecords = [];
     let selectedIndex = -1;
 
@@ -862,7 +827,6 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
     }
 
     function buildEnrichedMonitoringList() {
-      // SK Plt berstatus Terbit atau Proses ikut terpantau
       const pltMon = dataSk.filter((r) => r.jenis_sk === "SK Plt" && (r.status === "Terbit" || r.status === "Proses"));
       const groups = {};
       pltMon.forEach((r) => {
@@ -923,13 +887,10 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
       return enriched;
     }
 
-    function getGasUrl() {
-      return (localStorage.getItem(KEY_GAS_URL) || "").trim();
-    }
+    function getGasUrl() { return (localStorage.getItem(KEY_GAS_URL) || "").trim(); }
 
     function saveGasUrl() {
-      const val = document.getElementById("gasUrlInput").value.trim();
-      localStorage.setItem(KEY_GAS_URL, val);
+      localStorage.setItem(KEY_GAS_URL, document.getElementById("gasUrlInput").value.trim());
       syncFromCloud();
     }
 
@@ -1191,7 +1152,6 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
         dataSk.push(obj);
       }
 
-      // Kunci kembali otomatis setelah disimpan jika statusnya Terbit
       if (statusBaru === "Terbit") {
         unlockedSkIds.delete(finalId);
       }
@@ -1215,36 +1175,153 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
       sel.innerHTML = dataSk.filter((r) => r.jenis_sk === "SK Plt").map((r) => `<option value="${esc(r.id)}">${esc(r.nomor_lengkap)} [${esc(r.status)}] — ${esc(r.nama_pejabat || "(Belum ada nama)")}</option>`).join("");
     }
 
+    function mapSkItemToSuratRecord(item) {
+      const det = detailPltMap[item.nomor_lengkap] || {};
+      const tglParsed = parseAnyDate(item.tanggal_sk);
+      return {
+        nomor_surat: item.nomor_lengkap || "",
+        dasar_komnas: Boolean(det.dasar_komnas),
+        dasar_bbppks: Boolean(det.dasar_bbppks),
+        dasar_rehsos: Boolean(det.dasar_rehsos),
+        dasar_poltek: Boolean(det.dasar_poltek),
+        nama: item.nama_pejabat || "",
+        nip: item.nip || "",
+        ttl: det.ttl || "",
+        pangkat_gol: det.pangkat_gol || "",
+        jabatan_definitif: det.jabatan_definitif || "",
+        jabatan_plt: det.jabatan_plt || item.jabatan_plt_plh || "",
+        tempat_penetapan: "Jakarta",
+        tanggal_penetapan: tglParsed ? formatDateIndo(tglParsed) : (item.tanggal_sk || ""),
+        jabatan_penandatangan: "MENTERI SOSIAL REPUBLIK INDONESIA,",
+        nama_penandatangan: "SAIFULLAH YUSUF",
+        tembusan: "Para Pejabat Pimpinan Tinggi Madya di Lingkungan Kementerian Sosial;\nPara Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial."
+      };
+    }
+
     function sendSkToGenerator(id) {
       const item = dataSk.find((r) => r.id === id);
       if (!item) return;
       switchTab("generator");
       document.getElementById("selectFromAgenda").value = id;
-      applySkItemToForm(item);
+      setFormData(mapSkItemToSuratRecord(item));
+      syncFormToQueue();
+      renderSingleDoc();
+      document.getElementById("statusToast").textContent = `Data ${item.nomor_lengkap} ditarik ke form.`;
     }
 
     function pullFromAgenda() {
       const item = dataSk.find((r) => r.id === document.getElementById("selectFromAgenda").value);
-      if (item) applySkItemToForm(item);
+      if (!item) return;
+      setFormData(mapSkItemToSuratRecord(item));
+      syncFormToQueue();
+      renderSingleDoc();
+      document.getElementById("statusToast").textContent = `Data ${item.nomor_lengkap} ditarik ke form.`;
     }
 
-    function applySkItemToForm(item) {
-      const det = detailPltMap[item.nomor_lengkap] || {};
-      const tglParsed = parseAnyDate(item.tanggal_sk);
-      document.getElementById("nomorSurat").value = item.nomor_lengkap || "";
-      document.getElementById("namaPegawai").value = item.nama_pejabat || "";
-      document.getElementById("nipPegawai").value = item.nip || "";
-      document.getElementById("ttlPegawai").value = det.ttl || "";
-      document.getElementById("pangkatGol").value = det.pangkat_gol || "";
-      document.getElementById("jabatanDefinitif").value = det.jabatan_definitif || "";
-      document.getElementById("jabatanPlt").value = det.jabatan_plt || item.jabatan_plt_plh || "";
-      document.getElementById("tanggalPenetapan").value = tglParsed ? formatDateIndo(tglParsed) : (item.tanggal_sk || "");
-      document.getElementById("optKomnas").checked = Boolean(det.dasar_komnas);
-      document.getElementById("optBbppks").checked = Boolean(det.dasar_bbppks);
-      document.getElementById("optRehsos").checked = Boolean(det.dasar_rehsos);
-      document.getElementById("optPoltek").checked = Boolean(det.dasar_poltek);
-      syncFormToQueue(); renderSingleDoc();
-      document.getElementById("statusToast").textContent = `Data ${item.nomor_lengkap} ditarik ke form.`;
+    function addSelectedAgendaToQueue() {
+      const item = dataSk.find((r) => r.id === document.getElementById("selectFromAgenda").value);
+      if (!item) return;
+      const rec = mapSkItemToSuratRecord(item);
+      const existIdx = importedRecords.findIndex((x) => x.nomor_surat === rec.nomor_surat);
+      if (existIdx >= 0) {
+        importedRecords[existIdx] = rec;
+        selectImportedRecord(existIdx);
+      } else {
+        importedRecords.push(rec);
+        selectImportedRecord(importedRecords.length - 1);
+      }
+      updateBatchPrintUI();
+      document.getElementById("statusToast").textContent = `${rec.nomor_surat} masuk ke antrean cetak (${importedRecords.length} surat).`;
+    }
+
+    function openBatchPickModal() {
+      document.getElementById("searchBatchPick").value = "";
+      renderBatchPickList();
+      document.getElementById("batchPickModal").classList.add("show");
+    }
+
+    function closeBatchPickModal() {
+      document.getElementById("batchPickModal").classList.remove("show");
+    }
+
+    function renderBatchPickList() {
+      const q = (document.getElementById("searchBatchPick").value || "").toLowerCase().trim();
+      const existingSet = new Set(importedRecords.map((x) => x.nomor_surat));
+      const list = dataSk.filter((r) => r.jenis_sk === "SK Plt").filter((r) => {
+        if (!q) return true;
+        return `${r.nomor_lengkap} ${r.nama_pejabat} ${r.jabatan_plt_plh}`.toLowerCase().includes(q);
+      });
+
+      document.getElementById("batchPickList").innerHTML = list.map((r) => `
+        <label class="batch-pick-item">
+          <input type="checkbox" class="batch-sk-chk" value="${esc(r.id)}" ${existingSet.has(r.nomor_lengkap) ? "checked" : ""} />
+          <div>
+            <div><strong>${esc(r.nomor_lengkap)}</strong> • ${esc(r.nama_pejabat || "(Belum ada nama)")} <span style="color:#94a3b8; font-size:11px;">[${esc(r.status)}]</span></div>
+            <div style="font-size:11.5px; color:#94a3b8;">${esc(r.jabatan_plt_plh || "-")} • Tgl: ${esc(r.tanggal_sk)}</div>
+          </div>
+        </label>
+      `).join("");
+    }
+
+    function toggleAllBatchChecks(checked) {
+      document.querySelectorAll(".batch-sk-chk").forEach((cb) => { cb.checked = checked; });
+    }
+
+    function confirmBatchPick() {
+      const checkedIds = Array.from(document.querySelectorAll(".batch-sk-chk:checked")).map((cb) => cb.value);
+      if (!checkedIds.length) {
+        alert("Centang minimal satu nomor SK Plt terlebih dahulu.");
+        return;
+      }
+      checkedIds.forEach((id) => {
+        const item = dataSk.find((x) => x.id === id);
+        if (!item) return;
+        const rec = mapSkItemToSuratRecord(item);
+        const existIdx = importedRecords.findIndex((x) => x.nomor_surat === rec.nomor_surat);
+        if (existIdx >= 0) importedRecords[existIdx] = rec;
+        else importedRecords.push(rec);
+      });
+      selectImportedRecord(0);
+      updateBatchPrintUI();
+      closeBatchPickModal();
+      document.getElementById("statusToast").textContent = `${importedRecords.length} surat Plt siap dicetak sekaligus.`;
+    }
+
+    function removeFromQueue(idx, event) {
+      event.stopPropagation();
+      importedRecords.splice(idx, 1);
+      if (!importedRecords.length) {
+        selectedIndex = -1;
+      } else {
+        selectedIndex = Math.min(idx, importedRecords.length - 1);
+        setFormData(importedRecords[selectedIndex]);
+      }
+      renderQueueList();
+      updateBatchPrintUI();
+      renderSingleDoc();
+    }
+
+    function clearPrintQueue() {
+      importedRecords = [];
+      selectedIndex = -1;
+      renderQueueList();
+      updateBatchPrintUI();
+    }
+
+    function updateBatchPrintUI() {
+      const btn = document.getElementById("btnPrintAll");
+      const btnClear = document.getElementById("btnClearQueue");
+      const hint = document.getElementById("queueHint");
+      if (importedRecords.length > 0) {
+        btn.style.display = "inline-block";
+        btn.textContent = `Cetak Semua Antrean (${importedRecords.length})`;
+        btnClear.style.display = "inline-block";
+        hint.style.display = "none";
+      } else {
+        btn.style.display = "none";
+        btnClear.style.display = "none";
+        hint.style.display = "block";
+      }
     }
 
     function getFormData() {
@@ -1408,10 +1485,20 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
     function renderQueueList() {
       const box = document.getElementById("queueList");
       if (!importedRecords.length) { box.innerHTML = ""; return; }
-      box.innerHTML = importedRecords.map((item, idx) => `<div class="queue-item ${idx === selectedIndex ? "active" : ""}" onclick="selectImportedRecord(${idx})"><div><strong>${idx + 1}. ${esc(item.nama || "(Tanpa Nama)")}</strong><small>${esc(item.nomor_surat)}</small></div><span style="font-size:11px; color:#38bdf8;">Pilih</span></div>`).join("");
+      box.innerHTML = importedRecords.map((item, idx) => `
+        <div class="queue-item ${idx === selectedIndex ? "active" : ""}" onclick="selectImportedRecord(${idx})">
+          <div><strong>${idx + 1}. ${esc(item.nama || "(Tanpa Nama)")}</strong><small>${esc(item.nomor_surat)}</small></div>
+          <button type="button" class="btn-mini" style="color:#f87171; border-color:#7f1d1d;" onclick="removeFromQueue(${idx}, event)">Hapus</button>
+        </div>
+      `).join("");
     }
 
-    function selectImportedRecord(idx) { selectedIndex = idx; setFormData(importedRecords[idx]); renderQueueList(); renderSingleDoc(); }
+    function selectImportedRecord(idx) {
+      selectedIndex = idx;
+      setFormData(importedRecords[idx]);
+      renderQueueList();
+      renderSingleDoc();
+    }
 
     function downloadTemplateExcel() {
       const rows = [{
@@ -1435,7 +1522,7 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
         const wb = XLSX.read(new Uint8Array(e.target.result), { type: "array" });
         const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
         if (!rows.length) return;
-        importedRecords = rows.map((r) => ({
+        const parsed = rows.map((r) => ({
           nomor_surat: String(r.nomor_surat || "").trim(),
           dasar_komnas: isTrueFlag(r.dasar_komnas), dasar_bbppks: isTrueFlag(r.dasar_bbppks),
           dasar_rehsos: isTrueFlag(r.dasar_rehsos), dasar_poltek: isTrueFlag(r.dasar_poltek),
@@ -1446,10 +1533,9 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
           nama_penandatangan: String(r.nama_penandatangan || "SAIFULLAH YUSUF").trim(),
           tembusan: String(r.tembusan || "").replace(/;\s*/g, ";\n").trim()
         }));
+        importedRecords = [...importedRecords, ...parsed];
         selectImportedRecord(0);
-        const btn = document.getElementById("btnPrintAll");
-        btn.style.display = "inline-block";
-        btn.textContent = `Cetak Semua Import (${importedRecords.length})`;
+        updateBatchPrintUI();
       };
       reader.readAsArrayBuffer(file);
       event.target.value = "";

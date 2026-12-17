@@ -465,7 +465,10 @@
         margin: 0;
       }
       html, body { background: #ffffff !important; color: #000000 !important; width: 100%; height: auto; }
-      header.app-header, .conn-bar, .alert-banner, .nav-tabs, .form-card, .modal-backdrop, .no-print { display: none !important; }
+      body > *:not(.container-main) { display: none !important; }
+      body:not(.print-monitoring) .container-main > *:not(#tab-generator) { display: none !important; }
+      body.print-monitoring .container-main > *:not(#tab-monitoring) { display: none !important; }
+      header, nav, header.app-header, .conn-bar, .alert-banner, .nav-tabs, .form-card, .modal-backdrop, .no-print { display: none !important; }
       body.print-monitoring #tab-penomoran, body.print-monitoring #tab-generator { display: none !important; }
       body.print-monitoring #tab-monitoring { display: block !important; }
       body.print-monitoring .card-box { background: #ffffff !important; color: #000000 !important; border: none !important; padding: 15mm !important; margin: 0 !important; }

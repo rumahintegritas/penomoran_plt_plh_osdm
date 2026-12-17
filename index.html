@@ -103,17 +103,6 @@
       font-size: 12px;
     }
 
-    .conn-bar input {
-      padding: 6px 10px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: #0b1220;
-      color: #fff;
-      font-size: 12px;
-      width: 340px;
-      max-width: 100%;
-    }
-
     .alert-banner {
       background: var(--warn-bg);
       border: 1px solid var(--warn-border);
@@ -507,18 +496,17 @@
     </div>
     <div class="toolbar">
       <button type="button" id="btnToggleRed" onclick="toggleRedHighlight()">Mode Warna Merah: AKTIF</button>
-      <button type="button" onclick="syncFromCloud()">Muat Ulang Data</button>
+      <button type="button" class="primary" onclick="syncFromCloud()">Muat Ulang Data</button>
     </div>
   </header>
 
   <div class="container-main">
     <div class="conn-bar">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <strong>Endpoint Apps Script:</strong>
-        <input type="text" id="gasUrlInput" placeholder="Tempel URL Web App /exec di sini (kosong = mode lokal)" />
-        <button type="button" class="primary btn-mini" onclick="saveGasUrl()">Simpan URL</button>
+        <strong>Database Cloud:</strong>
+        <span style="color:#cbd5e1;">Google Sheets (Terhubung Otomatis via Apps Script)</span>
       </div>
-      <span id="connStatusText" style="color:#94a3b8;">Mode Lokal (Browser)</span>
+      <span id="connStatusText" style="color:#4ade80; font-weight:600;">Menghubungkan ke Google Sheets...</span>
     </div>
 
     <section class="alert-banner" id="alertBanner" style="display:none;">
@@ -594,7 +582,7 @@
             <button type="button" onclick="pullFromAgenda()">Tarik ke Form</button>
             <button type="button" class="primary" onclick="addSelectedAgendaToQueue()">+ Masuk Antrean</button>
             <button type="button" class="warn-btn" onclick="openBatchPickModal()">Pilih Banyak SK (Data_SK)</button>
-            <button type="button" class="success" onclick="simpanKeSimulasi()">Simpan Data</button>
+            <button type="button" class="success" onclick="simpanKeSimulasi()">Simpan ke Sheets</button>
             <button type="button" onclick="printSingle()">Cetak 1 Surat</button>
             <button type="button" class="success" id="btnPrintAll" style="display:none;" onclick="printAllImported()">Cetak Semua Antrean (0)</button>
           </div>
@@ -722,7 +710,7 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
         <div class="field-group"><label>Keterangan (misal: Perpanjangan, Definitif, Plt Terakhir)</label><input type="text" id="skKet" /></div>
         <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
           <button type="button" onclick="closeSkModal()">Batal</button>
-          <button type="submit" class="primary">Simpan Agenda SK</button>
+          <button type="submit" class="primary" id="btnSaveSkModal">Simpan ke Google Sheets</button>
         </div>
       </form>
     </div>
@@ -749,9 +737,7 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
   </div>
 
   <script>
-    const KEY_SK = "sip_skplt_data_sk_v3";
-    const KEY_DETAIL = "sip_skplt_detail_plt_v3";
-    const KEY_GAS_URL = "sip_skplt_gas_url_v3";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbx0em5MMHVQBWgO8QR6OxzlJ9PsJYyzjFF4mUArm0IILXU-PidZL6ZANaoz-v9F4YaG/exec";
     const TENURE_DAYS = 90;
     const WARN_DAYS = 15;
 
@@ -762,31 +748,6 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
     const BULAN_NAMA = [
       "Januari", "Februari", "Maret", "April", "Mei", "Juni",
       "Juli", "Agustus", "September", "Oktober", "November", "Desember"
-    ];
-
-    const SEED_DATA_SK = [
-      { id: "SK-001", awalan: "PLT-", nomor_urut: "1", kode_surat: "/MS/1/2026", nomor_lengkap: "PLT-1/MS/1/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-01-01", nama_pejabat: "Masryani Mansyur", nip: "197906172010012019", jabatan_plt_plh: "Plt. Direktur Perlindungan Sosial Korban Bencana", unit_kerja: "Direktorat Perlindungan Sosial Korban Bencana", pic_booking: "", keterangan: "" },
-      { id: "SK-002", awalan: "PLT-", nomor_urut: "2", kode_surat: "/MS/1/2026", nomor_lengkap: "PLT-2/MS/1/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-01-01", nama_pejabat: "Dody Sukmono", nip: "197202201996031001", jabatan_plt_plh: "Plt. Inspektur Jenderal", unit_kerja: "Inspektorat Jenderal", pic_booking: "", keterangan: "" },
-      { id: "SK-003", awalan: "PLT-", nomor_urut: "3", kode_surat: "/MS/4/2026", nomor_lengkap: "PLT-3/MS/4/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-04-01", nama_pejabat: "Masryani Mansyur", nip: "197906172010012019", jabatan_plt_plh: "Plt. Direktur Perlindungan Sosial Korban Bencana", unit_kerja: "Direktorat Perlindungan Sosial Korban Bencana", pic_booking: "", keterangan: "" },
-      { id: "SK-004", awalan: "PLT-", nomor_urut: "4", kode_surat: "/MS/4/2026", nomor_lengkap: "PLT-4/MS/4/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-04-01", nama_pejabat: "Dody Sukmono", nip: "197202201996031001", jabatan_plt_plh: "Plt. Inspektur Jenderal", unit_kerja: "Inspektorat Jenderal", pic_booking: "", keterangan: "" },
-      { id: "SK-005", awalan: "PLH-", nomor_urut: "5", kode_surat: "/MS/4/2026", nomor_lengkap: "PLH-5/MS/4/2026", jenis_sk: "SK Plh", status: "Terbit", tanggal_sk: "2026-04-16", nama_pejabat: "Oon Suprihadiono", nip: "197705092005021001", jabatan_plt_plh: "Plh. Kepala Sentra Budi Luhur di Banjarbaru", unit_kerja: "Sentra Budi Luhur di Banjarbaru", pic_booking: "", keterangan: "" },
-      { id: "SK-006", awalan: "PLT-", nomor_urut: "6", kode_surat: "/MS/4/2026", nomor_lengkap: "PLT-6/MS/4/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-04-30", nama_pejabat: "Nurudin", nip: "198205192009021002", jabatan_plt_plh: "Plt. Kepala Sentra Perintis Bumi Segantang Lada di Tanjung Pinang", unit_kerja: "Sentra Perintis Bumi Segantang Lada di Tanjung Pinang", pic_booking: "", keterangan: "" },
-      { id: "SK-010", awalan: "PLT-", nomor_urut: "10", kode_surat: "/MS/5/2026", nomor_lengkap: "PLT-10/MS/5/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-05-29", nama_pejabat: "Hernowo", nip: "197808212006041003", jabatan_plt_plh: "Plt. Inspektur Bidang Rehabilitasi Sosial", unit_kerja: "Inspektorat Bidang Rehabilitasi Sosial", pic_booking: "", keterangan: "" },
-      { id: "SK-012", awalan: "PLT-", nomor_urut: "12", kode_surat: "/MS/6/2026", nomor_lengkap: "PLT-12/MS/6/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-06-19", nama_pejabat: "Iman Imaduddin Hamdan", nip: "197210232005021001", jabatan_plt_plh: "Plt. Kepala BBPPKS Banjarmasin", unit_kerja: "BBPPKS Banjarmasin", pic_booking: "", keterangan: "" },
-      { id: "SK-013", awalan: "PLT-", nomor_urut: "13", kode_surat: "/MS/6/2026", nomor_lengkap: "PLT-13/MS/6/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-06-19", nama_pejabat: "Neneng Rusmayanti", nip: "197901102005022001", jabatan_plt_plh: "Plt. Kepala BBPPKS Bandung", unit_kerja: "BBPPKS Bandung", pic_booking: "", keterangan: "" },
-      { id: "SK-017", awalan: "PLT-", nomor_urut: "17", kode_surat: "/MS/8/2026", nomor_lengkap: "PLT-17/MS/8/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-08-04", nama_pejabat: "Rabiah", nip: "197511262006042002", jabatan_plt_plh: "Plt. Sekretaris Direktorat Jenderal Rehabilitasi Sosial", unit_kerja: "Sekretariat Direktorat Jenderal Rehabilitasi Sosial", pic_booking: "", keterangan: "" },
-      { id: "SK-018", awalan: "PLT-", nomor_urut: "18", kode_surat: "/MS/9/2026", nomor_lengkap: "PLT-18/MS/9/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-09-03", nama_pejabat: "Afrizon Tanjung", nip: "197204161998031001", jabatan_plt_plh: "Plt. Kepala Pusat Pendidikan, Pelatihan, dan Pengembangan Profesi Kesejahteraan Sosial", unit_kerja: "Pusat Pendidikan, Pelatihan, dan Pengembangan Profesi Kesejahteraan Sosial", pic_booking: "", keterangan: "" },
-      { id: "SK-022", awalan: "PLT-", nomor_urut: "22", kode_surat: "/MS/9/2026", nomor_lengkap: "PLT-22/MS/9/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-09-03", nama_pejabat: "FITRIADI", nip: "197809092005021001", jabatan_plt_plh: "Plt. Kepala Bagian Umum", unit_kerja: "Sekretariat Direktorat Perlindungan dan Jaminan Sosial", pic_booking: "-", keterangan: "" },
-      { id: "SK-023", awalan: "PLT-", nomor_urut: "23", kode_surat: "/MS/9/2026", nomor_lengkap: "PLT-23/MS/9/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-09-17", nama_pejabat: "DARMANTO", nip: "197312262008011007", jabatan_plt_plh: "Plt. Kepala Sentra Antasena di Magelang", unit_kerja: "Sentra Antasena di Magelang", pic_booking: "-", keterangan: "" },
-      { id: "SK-024", awalan: "PLT-", nomor_urut: "24", kode_surat: "/MS/9/2026", nomor_lengkap: "PLT-24/MS/9/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-09-24", nama_pejabat: "IQBAL TAWAKKAL kepsek", nip: "198509192009021003", jabatan_plt_plh: "Plt. Kepala Sekolah Rakyat Kabupaten Pasuruan", unit_kerja: "Sekolah Rakyat Kabupaten Pasuruan", pic_booking: "-", keterangan: "" },
-      { id: "SK-026", awalan: "PLT-", nomor_urut: "26", kode_surat: "/MS/9/2026", nomor_lengkap: "PLT-26/MS/9/2026", jenis_sk: "SK Plt", status: "Dibooking", tanggal_sk: "2026-09-03", nama_pejabat: "Agus Elia", nip: "", jabatan_plt_plh: "", unit_kerja: "", pic_booking: "Toni", keterangan: "" },
-      { id: "SK-027", awalan: "PLT-", nomor_urut: "27", kode_surat: "/MS/10/2026", nomor_lengkap: "PLT-27/MS/10/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-10-01", nama_pejabat: "Tota Oceanna Zonneveld", nip: "197007021993032006", jabatan_plt_plh: "Plt. Sekretaris Direktorat Jenderal Rehabilitasi Sosial", unit_kerja: "Sekretariat Direktorat Jenderal Rehabilitasi Sosial", pic_booking: "Toni", keterangan: "" },
-      { id: "SK-028", awalan: "PLT-", nomor_urut: "28", kode_surat: "/MS/11/2026", nomor_lengkap: "PLT-28/MS/11/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-11-13", nama_pejabat: "Andri Kurniawan Amarullah", nip: "199107282012061001", jabatan_plt_plh: "Plt. Kepala Subbagian Tata Usaha", unit_kerja: "Biro Umum", pic_booking: "", keterangan: "SK Plt Kepala Subbagian Tata Usaha" },
-      { id: "SK-1794806872425", awalan: "PLT-", nomor_urut: "29", kode_surat: "/MS/11/2026", nomor_lengkap: "PLT-29/MS/11/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-11-04", nama_pejabat: "RABIAH, S.Si, M.Kesos", nip: "197511262006042002", jabatan_plt_plh: "Sekretaris Direktorat Jenderal Rehabilitasi Sosial", unit_kerja: "Sekretariat Direktorat Jenderal Rehabilitasi Sosial, Kementerian Sosial", pic_booking: "tony", keterangan: "Definitis Sekretaris Dayasos" },
-      { id: "SK-1795525754650", awalan: "PLT-", nomor_urut: "30", kode_surat: "/MS/10/2026", nomor_lengkap: "PLT-30/MS/10/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-10-30", nama_pejabat: "NURUDIN, S.K.M", nip: "198205192009021002", jabatan_plt_plh: "Kepala Sentra Perintis Bumi Segantang Lada di Tanjung Pinang", unit_kerja: "Sentra Perintis Bumi Segantang Lada di Tanjung Pinang", pic_booking: "toni", keterangan: "Plt Terakhir dan menjadi definitif" },
-      { id: "SK-1795526014808", awalan: "PLT-", nomor_urut: "32", kode_surat: "/MS/12/2026", nomor_lengkap: "PLT-32/MS/12/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-12-03", nama_pejabat: "FITRIADI, S.ST, M.A.P", nip: "197809092005021001", jabatan_plt_plh: "Plt. Kepala Bagia Umum", unit_kerja: "Sekretariat Direktorat Jenderal Perlindungan dan Jaminan Sosial, Kementerian Sosial", pic_booking: "Toni", keterangan: "Plt. Terakhir" },
-      { id: "SK-1795600617410", awalan: "PLT-", nomor_urut: "33", kode_surat: "/MS/12/2026", nomor_lengkap: "PLT-33/MS/12/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-12-03", nama_pejabat: "AFRIZON TANJUNG, A.KS, M.Si", nip: "197204161998031001", jabatan_plt_plh: "Kepala Pusat Pendidikan, Pelatihan, dan Pengembangan Profesi Kesejahteraan Sosial", unit_kerja: "Pusat Pendidikan, Pelatihan, dan Pengembangan Profesi Kesejahteraan Sosial, Kementerian Sosial", pic_booking: "Tony", keterangan: "Plt Terakhir" },
-      { id: "SK-1796193838531", awalan: "PLT-", nomor_urut: "34", kode_surat: "/MS/12/2026", nomor_lengkap: "PLT-34/MS/12/2026", jenis_sk: "SK Plt", status: "Terbit", tanggal_sk: "2026-12-01", nama_pejabat: "Faisal", nip: "197611062005021001", jabatan_plt_plh: "Plt. Direktur Jenderal Perlindungan dan Jaminan Sosial", unit_kerja: "Direktorat Jenderal Perlindungan dan Jaminan Sosial", pic_booking: "Tony", keterangan: "telah Upload SIMPEG TTE" }
     ];
 
     let dataSk = [];
@@ -906,25 +867,12 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
       return enriched;
     }
 
-    function getGasUrl() { return (localStorage.getItem(KEY_GAS_URL) || "").trim(); }
-
-    function saveGasUrl() {
-      localStorage.setItem(KEY_GAS_URL, document.getElementById("gasUrlInput").value.trim());
-      syncFromCloud();
-    }
-
     async function syncFromCloud() {
-      const url = getGasUrl();
-      document.getElementById("gasUrlInput").value = url;
-      if (!url) {
-        loadLocalState();
-        document.getElementById("connStatusText").textContent = "Mode Lokal (Browser)";
-        renderAll();
-        return;
-      }
-      document.getElementById("connStatusText").textContent = "Menghubungkan ke Google Sheets...";
+      const statusEl = document.getElementById("connStatusText");
+      statusEl.style.color = "#38bdf8";
+      statusEl.textContent = "Memuat data dari Google Sheets...";
       try {
-        const res = await fetch(url + "?action=getAll");
+        const res = await fetch(GAS_URL + "?action=getAll&t=" + Date.now());
         const json = await res.json();
         if (json.ok) {
           dataSk = json.data_sk || [];
@@ -941,53 +889,26 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
               dasar_poltek: isTrueFlag(d.dasar_poltek)
             };
           });
-          saveLocalState();
-          document.getElementById("connStatusText").textContent = "Terhubung ke Google Sheets (Data_SK)";
+          statusEl.style.color = "#4ade80";
+          statusEl.textContent = `Terhubung ke Google Sheets (${dataSk.length} baris Data_SK)`;
           renderAll();
         } else {
-          throw new Error(json.error || "Gagal memuat");
+          throw new Error(json.error || "Gagal memuat data dari server");
         }
       } catch (err) {
-        loadLocalState();
-        document.getElementById("connStatusText").textContent = "Gagal koneksi, memakai cache lokal (" + err.message + ")";
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "Gagal koneksi Google Sheets: " + err.message;
         renderAll();
       }
     }
 
     async function postToGas(bodyObj) {
-      const url = getGasUrl();
-      if (!url) return null;
-      const res = await fetch(url, {
+      const res = await fetch(GAS_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(bodyObj)
       });
       return res.json();
-    }
-
-    function loadLocalState() {
-      try {
-        const sSk = localStorage.getItem(KEY_SK);
-        dataSk = sSk ? JSON.parse(sSk) : [...SEED_DATA_SK];
-      } catch (e) { dataSk = [...SEED_DATA_SK]; }
-
-      try {
-        const sDet = localStorage.getItem(KEY_DETAIL);
-        detailPltMap = sDet ? JSON.parse(sDet) : {
-          "PLT-34/MS/12/2026": {
-            ttl: "Bandrong, 6 November 1976",
-            pangkat_gol: "Pembina Utama Muda (IV/c)",
-            jabatan_definitif: "Direktur Perlindungan Sosial Non Kebencanaan, Direktorat Jenderal Perlindungan dan Jaminan Sosial, Kementerian Sosial",
-            jabatan_plt: "Direktur Jenderal Perlindungan dan Jaminan Sosial, Kementerian Sosial",
-            dasar_komnas: false, dasar_bbppks: false, dasar_rehsos: false, dasar_poltek: false
-          }
-        };
-      } catch (e) { detailPltMap = {}; }
-    }
-
-    function saveLocalState() {
-      localStorage.setItem(KEY_SK, JSON.stringify(dataSk));
-      localStorage.setItem(KEY_DETAIL, JSON.stringify(detailPltMap));
     }
 
     function switchTab(tabName) {
@@ -1143,6 +1064,8 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
 
     async function saveSkModal(e) {
       e.preventDefault();
+      const btnSave = document.getElementById("btnSaveSkModal");
+      const statusEl = document.getElementById("connStatusText");
       const editId = document.getElementById("skEditId").value;
       const jenis = document.getElementById("skJenis").value;
       const awalan = jenis === "SK Plh" ? "PLH-" : "PLT-";
@@ -1164,28 +1087,28 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
         keterangan: document.getElementById("skKet").value.trim()
       };
 
-      if (editId) {
-        const idx = dataSk.findIndex((x) => x.id === editId);
-        if (idx !== -1) dataSk[idx] = obj;
-      } else {
-        dataSk.push(obj);
-      }
+      btnSave.disabled = true;
+      btnSave.textContent = "Menyimpan ke Sheets...";
+      statusEl.style.color = "#38bdf8";
+      statusEl.textContent = "Mengirim perubahan ke Google Sheets...";
 
-      if (statusBaru === "Terbit") {
-        unlockedSkIds.delete(finalId);
-      }
-
-      saveLocalState();
-      closeSkModal();
-      renderAll();
-
-      if (getGasUrl()) {
-        try {
-          await postToGas({ action: "saveSk", payload: obj });
-          document.getElementById("connStatusText").textContent = "Tersimpan ke Google Sheets";
-        } catch (err) {
-          document.getElementById("connStatusText").textContent = "Tersimpan lokal (gagal sinkron GAS)";
+      try {
+        const res = await postToGas({ action: "saveSk", payload: obj });
+        if (!res || !res.ok) {
+          throw new Error((res && res.error) || "Respon server tidak valid");
         }
+        if (statusBaru === "Terbit") {
+          unlockedSkIds.delete(finalId);
+        }
+        closeSkModal();
+        await syncFromCloud();
+      } catch (err) {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "Gagal menyimpan ke Google Sheets: " + err.message;
+        alert("Gagal menyimpan ke Google Sheets: " + err.message);
+      } finally {
+        btnSave.disabled = false;
+        btnSave.textContent = "Simpan ke Google Sheets";
       }
     }
 
@@ -1386,43 +1309,35 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
     async function simpanKeSimulasi() {
       const batch = importedRecords.length ? importedRecords : [getFormData()];
       const gasPayload = [];
+      const toastEl = document.getElementById("statusToast");
 
       batch.forEach((item) => {
         const noSurat = (item.nomor_surat || "").trim();
         if (!noSurat) return;
-        detailPltMap[noSurat] = {
-          ttl: item.ttl, pangkat_gol: item.pangkat_gol, jabatan_definitif: item.jabatan_definitif, jabatan_plt: item.jabatan_plt,
-          dasar_komnas: item.dasar_komnas, dasar_bbppks: item.dasar_bbppks, dasar_rehsos: item.dasar_rehsos, dasar_poltek: item.dasar_poltek
-        };
         const parsedDate = parseAnyDate(item.tanggal_penetapan);
         const isoDate = parsedDate ? `${parsedDate.getFullYear()}-${String(parsedDate.getMonth() + 1).padStart(2, "0")}-${String(parsedDate.getDate()).padStart(2, "0")}` : item.tanggal_penetapan;
         const existingIdx = dataSk.findIndex((r) => r.nomor_lengkap === noSurat);
         const nextStatus = existingIdx !== -1 ? dataSk[existingIdx].status : "Proses";
-
-        if (existingIdx !== -1) {
-          dataSk[existingIdx].nama_pejabat = item.nama;
-          dataSk[existingIdx].nip = item.nip;
-          dataSk[existingIdx].jabatan_plt_plh = item.jabatan_plt;
-          dataSk[existingIdx].tanggal_sk = isoDate || dataSk[existingIdx].tanggal_sk;
-        } else {
-          dataSk.push({
-            id: "SK-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5),
-            awalan: "PLT-", nomor_urut: getNextUrut(), kode_surat: "/MS/12/2026", nomor_lengkap: noSurat,
-            jenis_sk: "SK Plt", status: "Proses", tanggal_sk: isoDate, nama_pejabat: item.nama, nip: item.nip,
-            jabatan_plt_plh: item.jabatan_plt, unit_kerja: item.jabatan_plt, pic_booking: "Toni", keterangan: "Dari Generator Surat Plt"
-          });
-        }
         gasPayload.push({ ...item, tanggal_iso: isoDate, status_sk: nextStatus });
       });
 
-      saveLocalState();
-      renderAll();
-      document.getElementById("statusToast").textContent = `${batch.length} data tersimpan & monitoring 90 hari diperbarui.`;
+      if (!gasPayload.length) return;
 
-      if (getGasUrl()) {
-        try {
-          await postToGas({ action: "saveSuratBatch", items: gasPayload });
-        } catch (err) {}
+      toastEl.style.color = "#38bdf8";
+      toastEl.textContent = "Menyimpan data ke Google Sheets...";
+
+      try {
+        const res = await postToGas({ action: "saveSuratBatch", items: gasPayload });
+        if (!res || !res.ok) {
+          throw new Error((res && res.error) || "Gagal menyimpan batch ke server");
+        }
+        await syncFromCloud();
+        toastEl.style.color = "#4ade80";
+        toastEl.textContent = `${gasPayload.length} data berhasil disimpan ke Google Sheets & monitoring 90 hari diperbarui.`;
+      } catch (err) {
+        toastEl.style.color = "#f87171";
+        toastEl.textContent = "Gagal menyimpan ke Google Sheets: " + err.message;
+        alert("Gagal menyimpan ke Google Sheets: " + err.message);
       }
     }
 

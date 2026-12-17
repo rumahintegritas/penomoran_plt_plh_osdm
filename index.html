@@ -357,42 +357,42 @@
       min-height: 330mm;
       background: #ffffff;
       color: #000000;
-      padding: 50mm 25mm 12mm 27mm;
+      padding: 54mm 23mm 15mm 25mm;
       font-family: Arial, sans-serif;
-      font-size: 10.5pt;
-      line-height: 1.26;
+      font-size: 11pt;
+      line-height: 1.35;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
-    .doc-title { text-align: center; font-weight: bold; font-size: 12pt; text-decoration: underline; text-underline-offset: 3px; margin-bottom: 2px; }
-    .doc-number { text-align: center; font-size: 11pt; margin-bottom: 10px; }
-    .menunjuk-heading { text-align: center; font-size: 11pt; text-decoration: underline; text-underline-offset: 3px; margin: 8px 0 6px; }
+    .doc-title { text-align: center; font-weight: bold; font-size: 12pt; text-decoration: underline; text-underline-offset: 3px; margin-bottom: 3px; }
+    .doc-number { text-align: center; font-size: 11pt; margin-bottom: 14px; }
+    .menunjuk-heading { text-align: center; font-size: 11pt; text-decoration: underline; text-underline-offset: 3px; margin: 12px 0 8px; }
 
     .editable-red { color: var(--red-field); }
     body.hide-red .editable-red { color: #000000; }
 
     table.layout-table { width: 100%; border-collapse: collapse; vertical-align: top; }
-    table.layout-table > tbody > tr > td { vertical-align: top; padding: 1px 0; }
+    table.layout-table > tbody > tr > td { vertical-align: top; padding: 1.5px 0; }
     .col-label { width: 110px; text-align: left; }
     .col-colon { width: 14px; text-align: center; }
     .col-num { width: 22px; text-align: left; }
 
     .sub-table { width: 100%; border-collapse: collapse; }
-    .sub-table > tbody > tr > td { padding: 1px 0; vertical-align: top; text-align: justify; }
+    .sub-table > tbody > tr > td { padding: 1.5px 0; vertical-align: top; text-align: justify; }
     .sub-label { width: 145px; text-align: left !important; }
     .sub-colon { width: 14px; text-align: center !important; }
 
-    .ttd-block { margin-top: 14px; display: flex; justify-content: flex-end; }
+    .ttd-block { margin-top: 22px; display: flex; justify-content: flex-end; }
     .ttd-inner { width: 315px; }
-    .ttd-date-row { display: flex; justify-content: flex-start; margin-bottom: 2px; }
+    .ttd-date-row { display: flex; justify-content: flex-start; margin-bottom: 3px; }
     .ttd-date-label { width: 115px; }
     .ttd-date-val { flex: 1; }
-    .ttd-jabatan { margin-top: 4px; font-weight: bold; margin-bottom: 48px; }
+    .ttd-jabatan { margin-top: 5px; font-weight: bold; margin-bottom: 68px; }
     .ttd-nama { font-weight: bold; }
 
-    .tembusan-block { margin-top: 12px; font-size: 10.5pt; }
-    .tembusan-block ol { margin: 2px 0 0 18px; padding: 0; }
-    .tembusan-block li { text-align: justify; margin-bottom: 1px; }
+    .tembusan-block { margin-top: 20px; font-size: 10.5pt; }
+    .tembusan-block ol { margin: 3px 0 0 18px; padding: 0; }
+    .tembusan-block li { text-align: justify; margin-bottom: 2px; }
 
     .modal-backdrop {
       position: fixed;
@@ -480,11 +480,11 @@
       body:not(.print-monitoring) .container-main, body:not(.print-monitoring) .workspace, body:not(.print-monitoring) .preview-wrap { display: block !important; padding: 0 !important; margin: 0 !important; background: #ffffff !important; max-width: none !important; overflow: visible !important; }
       .paper-a4 {
         width: 215mm !important;
-        min-height: 320mm !important;
-        padding: 50mm 25mm 12mm 27mm !important;
+        min-height: 325mm !important;
+        padding: 54mm 23mm 15mm 25mm !important;
         margin: 0 !important;
-        font-size: 10.5pt !important;
-        line-height: 1.26 !important;
+        font-size: 11pt !important;
+        line-height: 1.35 !important;
         box-shadow: none !important;
         color: #000000 !important;
         background: #ffffff !important;
@@ -1460,8 +1460,8 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
               </td>
             </tr>
             <tr>
-              <td class="col-label" style="padding-top:6px;">Untuk</td><td class="col-colon" style="padding-top:6px;">:</td>
-              <td style="padding-top:6px;">
+              <td class="col-label" style="padding-top:8px;">Untuk</td><td class="col-colon" style="padding-top:8px;">:</td>
+              <td style="padding-top:8px;">
                 <table class="sub-table">
                   <tr><td class="col-num">1.</td><td>Terhitung mulai Surat Perintah Pelaksana Tugas ini ditetapkan, disamping jabatannya sebagai <span class="editable-red">${esc(data.jabatan_definitif)}</span>, juga melaksanakan tugas sebagai Pelaksana Tugas <span class="editable-red">${esc(data.jabatan_plt)}</span>, sampai dengan pejabat definitif ditetapkan.</td></tr>
                   <tr><td class="col-num">2.</td><td>Hal-hal yang terkait dengan pengambilan kebijakan yang strategis/penting untuk dikonsultasikan terlebih dahulu dengan Pimpinan.</td></tr>

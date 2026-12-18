@@ -413,10 +413,10 @@
     }
 
     .kop-garuda-logo {
-      width: 23mm;
+      width: 23.5mm;
       height: auto;
       display: block;
-      margin: 0 auto 4px;
+      margin: 0 auto 5px;
     }
 
     .kop-garuda-title {
@@ -849,116 +849,114 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
       "Juli", "Agustus", "September", "Oktober", "November", "Desember"
     ];
 
-    /* Vektor Garuda Pancasila Resmi (Proporsi Seeklogo/Resmi, Mata & Mulut Emas) */
+    /* Vektor Garuda Pancasila Resmi — Siluet Sayap Lengkung Presisi, Mata & Mulut Emas Murni (Tanpa Merah) */
     const GARUDA_SVG = `
-      <svg class="kop-garuda-logo" viewBox="0 0 260 270" xmlns="http://www.w3.org/2000/svg" aria-label="Garuda Pancasila">
+      <svg class="kop-garuda-logo" viewBox="0 0 260 268" xmlns="http://www.w3.org/2000/svg" aria-label="Garuda Pancasila">
         <defs>
-          <linearGradient id="garudaGold" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#ffd700"/>
-            <stop offset="55%" stop-color="#f5c000"/>
-            <stop offset="100%" stop-color="#d99b00"/>
+          <linearGradient id="garudaGoldMain" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f7cf3e"/>
+            <stop offset="55%" stop-color="#e8b41c"/>
+            <stop offset="100%" stop-color="#c98e08"/>
+          </linearGradient>
+          <linearGradient id="garudaGoldLight" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffe266"/>
+            <stop offset="100%" stop-color="#e0a914"/>
           </linearGradient>
         </defs>
 
-        <!-- SAYAP KIRI & KANAN (17 Helai Utama + Lapisan Bulu Dalam) -->
-        <g fill="url(#garudaGold)" stroke="#111111" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">
-          <!-- Sayap Kiri Luar (17 helai) -->
-          <path d="M98,92 C68,62 34,30 14,12 C19,26 29,39 42,50 C25,40 14,32 8,26 C14,40 25,52 39,62 C22,55 12,48 6,43 C13,56 25,67 40,76 C23,71 13,65 8,61 C15,73 27,83 43,90 C26,87 16,83 11,80 C18,91 31,99 47,104 C31,103 21,100 16,98 C24,108 36,114 52,118 C37,118 27,116 22,115 C30,124 42,129 58,131 C44,133 35,132 30,131 C38,139 50,143 65,144 C52,147 43,147 38,147 C47,154 59,157 73,157 C61,160 52,161 48,162 C57,167 69,169 82,167 C71,171 63,172 59,173 C68,177 80,178 93,174 L100,132 Z"/>
+        <!-- SAYAP, LEHER, KEPALA, KAKI & EKOR GARUDA -->
+        <g fill="url(#garudaGoldMain)" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+          <!-- Sayap Kiri Luar (Lengkung Membulat ke Atas - 17 Helai Utama) -->
+          <path d="M97,94 C79,66 64,34 61,8 C66,22 72,36 80,48 C68,36 59,24 53,15 C59,30 67,44 77,56 C63,46 53,36 46,28 C53,43 63,56 75,67 C60,59 49,50 42,43 C50,57 61,69 74,78 C59,72 48,65 40,59 C49,72 61,83 75,91 C59,87 48,81 40,76 C50,88 63,97 77,104 C61,102 50,97 42,93 C52,104 65,112 80,117 C64,116 53,113 45,110 C56,120 69,126 83,129 C68,130 57,128 50,126 C61,134 74,139 87,141 C73,143 63,142 56,141 C67,148 79,151 92,152 C79,155 70,155 64,155 C74,160 86,162 98,161 C86,165 78,166 72,167 C82,171 93,171 103,168 L101,126 Z"/>
           <!-- Lapisan Bulu Tengah Sayap Kiri -->
-          <path d="M97,98 C75,76 52,55 37,43 C44,54 54,64 66,73 C51,67 41,61 35,57 C43,68 54,77 67,85 C53,81 43,76 37,73 C45,83 56,91 70,97 C56,95 47,91 41,89 C50,98 61,105 74,109 C61,109 52,107 47,105 C56,113 67,118 80,121 C68,122 59,121 54,120 C63,127 74,131 87,132 Z" fill="#facc15"/>
+          <path d="M96,99 C82,77 71,54 67,35 C72,46 78,56 85,65 C74,56 66,47 61,39 C67,51 75,61 85,70 C73,63 64,55 58,48 C65,60 74,69 85,77 C73,72 64,65 57,59 C65,70 75,79 86,86 C74,82 65,77 58,72 C67,82 77,90 88,95 C76,93 67,89 61,85 C70,94 80,101 91,105 C79,104 71,101 65,98 C74,106 84,111 95,114 Z" fill="url(#garudaGoldLight)"/>
           <!-- Bulu Pangkal Sayap Kiri -->
-          <path d="M96,104 C82,91 69,80 59,73 C65,82 74,90 84,97 C73,94 65,90 60,87 C67,96 76,103 87,108 C76,107 69,104 64,102 C72,110 81,115 92,119 Z" fill="#eab308"/>
+          <path d="M95,105 C85,91 77,77 73,64 C78,74 84,82 91,89 C83,83 76,76 72,70 C77,80 84,88 92,95 C84,91 77,86 73,81 C79,90 86,97 95,102 Z" fill="#e0a914"/>
 
-          <!-- Sayap Kanan Luar (17 helai) -->
-          <path d="M162,92 C192,62 226,30 246,12 C241,26 231,39 218,50 C235,40 246,32 252,26 C246,40 235,52 221,62 C238,55 248,48 254,43 C247,56 235,67 220,76 C237,71 247,65 252,61 C245,73 233,83 217,90 C234,87 244,83 249,80 C242,91 229,99 213,104 C229,103 239,100 244,98 C236,108 224,114 208,118 C223,118 233,116 238,115 C230,124 218,129 202,131 C216,133 225,132 230,131 C222,139 210,143 195,144 C208,147 217,147 222,147 C213,154 201,157 187,157 C199,160 208,161 212,162 C203,167 191,169 178,167 C189,171 197,172 201,173 C192,177 180,178 167,174 L160,132 Z"/>
+          <!-- Sayap Kanan Luar (Lengkung Membulat ke Atas - 17 Helai Utama) -->
+          <path d="M163,94 C181,66 196,34 199,8 C194,22 188,36 180,48 C192,36 201,24 207,15 C201,30 193,44 183,56 C197,46 207,36 214,28 C207,43 197,56 185,67 C200,59 211,50 218,43 C210,57 199,69 186,78 C201,72 212,65 220,59 C211,72 199,83 185,91 C201,87 212,81 220,76 C210,88 197,97 183,104 C199,102 210,97 218,93 C208,104 195,112 180,117 C196,116 207,113 215,110 C204,120 191,126 177,129 C192,130 203,128 210,126 C199,134 186,139 173,141 C187,143 197,142 204,141 C193,148 181,151 168,152 C181,155 190,155 196,155 C186,160 174,162 162,161 C174,165 182,166 188,167 C178,171 167,171 157,168 L159,126 Z"/>
           <!-- Lapisan Bulu Tengah Sayap Kanan -->
-          <path d="M163,98 C185,76 208,55 223,43 C216,54 206,64 194,73 C209,67 219,61 225,57 C217,68 206,77 193,85 C207,81 217,76 223,73 C215,83 204,91 190,97 C204,95 213,91 219,89 C210,98 199,105 186,109 C199,109 208,107 213,105 C204,113 193,118 180,121 C192,122 201,121 206,120 C197,127 186,131 173,132 Z" fill="#facc15"/>
+          <path d="M164,99 C178,77 189,54 193,35 C188,46 182,56 175,65 C186,56 194,47 199,39 C193,51 185,61 175,70 C187,63 196,55 202,48 C195,60 186,69 175,77 C187,72 196,65 203,59 C195,70 185,79 174,86 C186,82 195,77 202,72 C193,82 183,90 172,95 C184,93 193,89 199,85 C190,94 180,101 169,105 C181,104 189,101 195,98 C186,106 176,111 165,114 Z" fill="url(#garudaGoldLight)"/>
           <!-- Bulu Pangkal Sayap Kanan -->
-          <path d="M164,104 C178,91 191,80 201,73 C195,82 186,90 176,97 C187,94 195,90 200,87 C193,96 184,103 173,108 C184,107 191,104 196,102 C188,110 179,115 168,119 Z" fill="#eab308"/>
+          <path d="M165,105 C175,91 183,77 187,64 C182,74 176,82 169,89 C177,83 184,76 188,70 C183,80 176,88 168,95 C176,91 183,86 187,81 C181,90 174,97 165,102 Z" fill="#e0a914"/>
 
-          <!-- LEHER & KEPALA GARUDA (Menoleh ke Kanan / Sisi Kiri Gambar sesuai Referensi) -->
-          <path d="M107,82 C105,65 107,48 113,35 C115,30 112,27 108,26 C113,24 117,24 120,25 C118,22 115,20 112,19 C118,18 123,19 127,22 C126,18 124,15 121,14 C128,14 134,17 138,22 C144,30 147,44 148,60 C149,68 150,75 152,82 Z"/>
-          <!-- Paruh Atas & Bawah + Lidah Emas (Tanpa Warna Merah) -->
-          <path d="M113,27 C103,27 94,31 91,37 C96,35 103,34 111,35 L114,32 Z" fill="#facc15"/>
-          <path d="M97,36 C102,38 108,38 113,37 L111,34 C106,35 101,35 97,36 Z" fill="#eab308"/>
-          <path d="M96,38 C101,41 108,42 114,39 L112,37 C107,38 101,38 96,38 Z" fill="#facc15"/>
-          <!-- Alis & Mata Garuda (Emas & Hitam, Tanpa Merah) -->
-          <path d="M107,27 Q113,24 119,27" fill="none" stroke="#111111" stroke-width="1.4"/>
-          <ellipse cx="113" cy="28.5" rx="2.6" ry="1.6" fill="#ffd700" stroke="#111111" stroke-width="1.1"/>
-          <circle cx="112.5" cy="28.5" r="1.1" fill="#111111"/>
+          <!-- LEHER & KEPALA GARUDA (Menoleh ke Kanan / Sisi Kiri Gambar) -->
+          <path d="M107,84 C106,66 108,49 114,36 C116,31 113,28 109,27 C114,25 118,25 121,26 C119,23 116,21 113,20 C119,19 124,20 128,23 C127,19 125,16 122,15 C129,15 135,18 139,23 C145,31 148,45 149,61 C150,69 151,76 153,84 Z"/>
+          <!-- Paruh Atas & Bawah + Lidah Emas Murni (Tanpa Warna Merah) -->
+          <path d="M114,28 C104,28 95,32 92,38 C97,36 104,35 112,36 L115,33 Z" fill="#ffe266"/>
+          <path d="M98,37 C103,39 109,39 114,38 L112,35 C107,36 102,36 98,37 Z" fill="#e0a914"/>
+          <path d="M97,39 C102,42 109,43 115,40 L113,38 C108,39 102,39 97,39 Z" fill="#f7cf3e"/>
+          <!-- Alis & Mata Garuda (Emas & Hitam, Tanpa Warna Merah) -->
+          <path d="M108,28 Q114,25 120,28" fill="none" stroke="#111111" stroke-width="1.35"/>
+          <ellipse cx="114" cy="29.5" rx="2.5" ry="1.5" fill="#ffe266" stroke="#111111" stroke-width="1.05"/>
+          <circle cx="113.5" cy="29.5" r="1.05" fill="#111111"/>
 
           <!-- Tekstur Sisik Bulu Leher -->
-          <path d="M114,44 L119,50 L124,44 L129,50 L134,44 L139,50 L143,45" fill="none" stroke="#111111" stroke-width="1.1"/>
-          <path d="M111,53 L117,59 L123,53 L129,59 L135,53 L141,59 L146,54" fill="none" stroke="#111111" stroke-width="1.1"/>
-          <path d="M109,62 L115,69 L122,62 L129,69 L136,62 L143,69 L148,63" fill="none" stroke="#111111" stroke-width="1.1"/>
-          <path d="M108,71 L115,78 L122,71 L130,78 L137,71 L144,78 L150,72" fill="none" stroke="#111111" stroke-width="1.1"/>
+          <path d="M115,45 L120,51 L125,45 L130,51 L135,45 L140,51 L144,46" fill="none" stroke="#111111" stroke-width="1.05"/>
+          <path d="M112,54 L118,60 L124,54 L130,60 L136,54 L142,60 L147,55" fill="none" stroke="#111111" stroke-width="1.05"/>
+          <path d="M110,63 L116,70 L123,63 L130,70 L137,63 L144,70 L149,64" fill="none" stroke="#111111" stroke-width="1.05"/>
+          <path d="M109,72 L116,79 L123,72 L131,79 L138,72 L145,79 L151,73" fill="none" stroke="#111111" stroke-width="1.05"/>
 
           <!-- BULU PAHA & EKOR (8 Helai Ekor) -->
-          <path d="M102,175 L94,228 L104,222 L105,238 L114,230 L118,244 L125,233 L130,246 L135,233 L142,244 L146,230 L155,238 L156,222 L166,228 L158,175 Z"/>
-          <!-- Garis Tulang Bulu Ekor -->
-          <line x1="104" y1="184" x2="99" y2="223" stroke="#111111" stroke-width="1"/>
-          <line x1="112" y1="186" x2="109" y2="231" stroke="#111111" stroke-width="1"/>
-          <line x1="120" y1="188" x2="119" y2="237" stroke="#111111" stroke-width="1"/>
-          <line x1="130" y1="188" x2="130" y2="240" stroke="#111111" stroke-width="1"/>
-          <line x1="140" y1="188" x2="141" y2="237" stroke="#111111" stroke-width="1"/>
-          <line x1="148" y1="186" x2="151" y2="231" stroke="#111111" stroke-width="1"/>
-          <line x1="156" y1="184" x2="161" y2="223" stroke="#111111" stroke-width="1"/>
+          <path d="M103,172 L95,224 L105,218 L106,234 L115,226 L119,240 L126,229 L130,242 L134,229 L141,240 L145,226 L154,234 L155,218 L165,224 L157,172 Z"/>
+          <line x1="105" y1="181" x2="100" y2="219" stroke="#111111" stroke-width="0.95"/>
+          <line x1="113" y1="183" x2="110" y2="227" stroke="#111111" stroke-width="0.95"/>
+          <line x1="121" y1="185" x2="120" y2="233" stroke="#111111" stroke-width="0.95"/>
+          <line x1="130" y1="185" x2="130" y2="236" stroke="#111111" stroke-width="0.95"/>
+          <line x1="139" y1="185" x2="140" y2="233" stroke="#111111" stroke-width="0.95"/>
+          <line x1="147" y1="183" x2="150" y2="227" stroke="#111111" stroke-width="0.95"/>
+          <line x1="155" y1="181" x2="160" y2="219" stroke="#111111" stroke-width="0.95"/>
 
           <!-- KAKI & CAKAR MENCENGKRAM PITA -->
-          <path d="M103,168 L88,196 L97,200 L111,175 Z"/>
-          <path d="M157,168 L172,196 L163,200 L149,175 Z"/>
-          <!-- Cakar Kiri -->
-          <path d="M86,195 C82,198 81,203 84,206 M90,196 C87,200 87,205 90,208 M95,198 C93,202 93,206 96,208" fill="none" stroke="#111111" stroke-width="1.6"/>
-          <!-- Cakar Kanan -->
-          <path d="M174,195 C178,198 179,203 176,206 M170,196 C173,200 173,205 170,208 M165,198 C167,202 167,206 164,208" fill="none" stroke="#111111" stroke-width="1.6"/>
+          <path d="M104,166 L90,193 L98,197 L112,173 Z"/>
+          <path d="M156,166 L170,193 L162,197 L148,173 Z"/>
+          <path d="M88,192 C84,195 83,200 86,203 M92,193 C89,197 89,202 92,205 M97,195 C95,199 95,203 98,205" fill="none" stroke="#111111" stroke-width="1.5"/>
+          <path d="M172,192 C176,195 177,200 174,203 M168,193 C171,197 171,202 168,205 M163,195 C165,199 165,203 162,205" fill="none" stroke="#111111" stroke-width="1.5"/>
         </g>
 
         <!-- PERISAI PANCASILA -->
-        <g transform="translate(94,82)">
-          <!-- Bingkai Luar Perisai -->
-          <path d="M0,4 L72,4 L72,56 C72,82 36,101 36,101 C36,101 0,82 0,56 Z" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+        <g transform="translate(95,84)">
+          <path d="M0,4 L70,4 L70,54 C70,79 35,98 35,98 C35,98 0,79 0,54 Z" fill="#ffffff" stroke="#111111" stroke-width="2.4"/>
 
           <!-- Kuadran 1 (Kiri Atas - Merah): Kepala Banteng -->
-          <path d="M2,6 L36,6 L36,50 L2,50 Z" fill="#dc2626"/>
-          <path d="M11,22 C8,15 12,11 16,17 C18,19 21,19 23,17 C27,11 31,15 28,22 C26,27 24,33 19.5,33 C15,33 13,27 11,22 Z" fill="#111111"/>
-          <path d="M14,22 L17,22 M22,22 L25,22" stroke="#ffffff" stroke-width="1.2"/>
+          <path d="M2,6 L35,6 L35,48 L2,48 Z" fill="#dc2626"/>
+          <path d="M11,21 C8,14 12,10 16,16 C18,18 20,18 22,16 C26,10 30,14 27,21 C25,26 23,32 19,32 C15,32 13,26 11,21 Z" fill="#111111"/>
+          <path d="M14,21 L17,21 M21,21 L24,21" stroke="#ffffff" stroke-width="1.15"/>
 
           <!-- Kuadran 2 (Kanan Atas - Putih): Pohon Beringin -->
-          <path d="M36,6 L70,6 L70,50 L36,50 Z" fill="#ffffff"/>
-          <ellipse cx="53" cy="23" rx="12" ry="8.5" fill="#15803d" stroke="#111111" stroke-width="1"/>
-          <path d="M46,29 L46,35 M50,30 L50,37 M56,30 L56,37 M60,29 L60,35" stroke="#15803d" stroke-width="1.2"/>
-          <rect x="51" y="30" width="4" height="11" fill="#78350f"/>
+          <path d="M35,6 L68,6 L68,48 L35,48 Z" fill="#ffffff"/>
+          <ellipse cx="51.5" cy="22" rx="11.5" ry="8" fill="#15803d" stroke="#111111" stroke-width="0.95"/>
+          <path d="M45,28 L45,34 M49,29 L49,36 M54,29 L54,36 M58,28 L58,34" stroke="#15803d" stroke-width="1.15"/>
+          <rect x="49.5" y="29" width="4" height="10.5" fill="#78350f"/>
 
           <!-- Kuadran 3 (Kiri Bawah - Putih): Padi dan Kapas -->
-          <path d="M2,50 L36,50 L36,98 C19,89 2,73 2,56 Z" fill="#ffffff"/>
-          <!-- Tangkai Padi Emas -->
-          <path d="M11,57 Q14,72 26,82" fill="none" stroke="#eab308" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M10,60 L7,58 M12,65 L8,63 M14,70 L10,69 M17,75 L13,74 M21,79 L17,79" stroke="#eab308" stroke-width="1.8" stroke-linecap="round"/>
-          <!-- Tangkai Kapas Hijau-Putih -->
-          <path d="M21,56 Q23,68 31,77" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="21" cy="58" r="2.3" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
-          <circle cx="24" cy="64" r="2.3" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
-          <circle cx="27" cy="70" r="2.3" fill="#ffffff" stroke="#15803d" stroke-width="1.1"/>
+          <path d="M2,48 L35,48 L35,95 C18,86 2,71 2,54 Z" fill="#ffffff"/>
+          <path d="M11,55 Q14,70 25,80" fill="none" stroke="#eab308" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M10,58 L7,56 M12,63 L8,61 M14,68 L10,67 M17,73 L13,72 M21,77 L17,77" stroke="#eab308" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M20,54 Q22,66 30,75" fill="none" stroke="#15803d" stroke-width="1.9" stroke-linecap="round"/>
+          <circle cx="20" cy="56" r="2.2" fill="#ffffff" stroke="#15803d" stroke-width="1.05"/>
+          <circle cx="23" cy="62" r="2.2" fill="#ffffff" stroke="#15803d" stroke-width="1.05"/>
+          <circle cx="26" cy="68" r="2.2" fill="#ffffff" stroke="#15803d" stroke-width="1.05"/>
 
           <!-- Kuadran 4 (Kanan Bawah - Merah): Rantai Emas -->
-          <path d="M36,50 L70,50 L70,56 C70,73 53,89 36,98 Z" fill="#dc2626"/>
-          <ellipse cx="52" cy="67" rx="8.5" ry="10.5" fill="none" stroke="#ffd700" stroke-width="2.8"/>
-          <ellipse cx="52" cy="67" rx="8.5" ry="10.5" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="3 2"/>
+          <path d="M35,48 L68,48 L68,54 C68,71 52,86 35,95 Z" fill="#dc2626"/>
+          <ellipse cx="51" cy="65" rx="8" ry="10" fill="none" stroke="#ffd700" stroke-width="2.6"/>
+          <ellipse cx="51" cy="65" rx="8" ry="10" fill="none" stroke="#111111" stroke-width="0.75" stroke-dasharray="3 2"/>
 
           <!-- Garis Tebal Khatulistiwa -->
-          <line x1="2" y1="50" x2="70" y2="50" stroke="#111111" stroke-width="3.6"/>
+          <line x1="2" y1="48" x2="68" y2="48" stroke="#111111" stroke-width="3.5"/>
 
           <!-- Perisai Tengah Hitam & Bintang Emas -->
-          <path d="M21,33 L51,33 L51,56 C51,68 36,77 36,77 C36,77 21,68 21,56 Z" fill="#111111" stroke="#ffffff" stroke-width="1.4"/>
-          <polygon points="36,40 38.9,48.6 48,48.6 40.6,53.9 43.4,62.5 36,57.2 28.6,62.5 31.4,53.9 24,48.6 33.1,48.6" fill="#ffd700"/>
+          <path d="M20,32 L50,32 L50,54 C50,66 35,75 35,75 C35,75 20,66 20,54 Z" fill="#111111" stroke="#ffffff" stroke-width="1.35"/>
+          <polygon points="35,38.5 37.8,46.8 46.6,46.8 39.5,52 42.2,60.3 35,55.2 27.8,60.3 30.5,52 23.4,46.8 32.2,46.8" fill="#ffd700"/>
         </g>
 
         <!-- PITA BHINNEKA TUNGGAL IKA -->
         <g>
-          <path d="M56,194 L72,199 L65,213 L50,206 L58,201 Z" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
-          <path d="M204,194 L188,199 L195,213 L210,206 L202,201 Z" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
-          <path d="M68,196 Q130,218 192,196 L187,211 Q130,232 73,211 Z" fill="#ffffff" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
-          <text x="130" y="213" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.4" font-weight="bold" fill="#111111" letter-spacing="0.45">BHINNEKA TUNGGAL IKA</text>
+          <path d="M58,191 L74,196 L67,209 L52,202 L60,198 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M202,191 L186,196 L193,209 L208,202 L200,198 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M70,193 Q130,214 190,193 L185,207 Q130,228 75,207 Z" fill="#ffffff" stroke="#111111" stroke-width="1.7" stroke-linejoin="round"/>
+          <text x="130" y="209.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" font-weight="bold" fill="#111111" letter-spacing="0.45">BHINNEKA TUNGGAL IKA</text>
         </g>
       </svg>
     `;

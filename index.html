@@ -1538,7 +1538,6 @@ Para Pejabat Pimpinan Tinggi Pratama di Lingkungan Kementerian Sosial.</textarea
       if (data.dasar_rehsos) dasarItems.push(`<span class="editable-red">Peraturan Menteri Sosial Nomor 3 Tahun 2022 tentang Organisasi dan Tata Kerja Unit Pelaksana Teknis di Lingkungan Direktorat Jenderal Rehabilitasi Sosial sebagaimana telah diubah dengan Peraturan Menteri Sosial Nomor 6 Tahun 2024;</span>`);
       if (data.dasar_poltek) dasarItems.push(`<span class="editable-red">Peraturan Menteri Sosial Nomor 6 Tahun 2022 tentang Organisasi dan Tata Kerja Politeknik Kesejahteraan Sosial Bandung;</span>`);
       dasarItems.push("Peraturan Menteri Sosial Nomor 2 Tahun 2025 tentang Organisasi dan Tata Kerja Kementerian Sosial sebagaimana telah beberapa kali diubah terakhir dengan Peraturan Menteri Sosial Nomor 5 Tahun 2026;");
-      dasarItems.push("Surat Edaran Kepala Badan Kepegawaian Negara Nomor 1/SE/I/2021 tentang Kewenangan Pelaksana Harian dan Pelaksana Tugas Dalam Aspek Kepegawaian.");
 
       const dasarHtml = dasarItems.map((item, idx) => `<tr><td class="col-num">${idx + 1}.</td><td>${item}</td></tr>`).join("");
       const tembusanLines = String(data.tembusan || "").split(/\r?\n|;/).map((s) => s.trim()).filter(Boolean).map((line, i, arr) => (line.endsWith(".") || line.endsWith(";")) ? line : (i === arr.length - 1 ? line + "." : line + ";"));
